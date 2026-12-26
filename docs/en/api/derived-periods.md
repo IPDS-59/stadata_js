@@ -23,7 +23,6 @@ const result = await fetchDerivedPeriodList({
 | `domain` | `string` | ✅ | BPS domain code |
 | `lang` | `DataLanguage` | ❌ | Response language |
 | `page` | `number` | ❌ | Page number |
-| `perPage` | `number` | ❌ | Items per page |
 | `variableId` | `number` | ❌ | Filter by derived variable ID |
 | `cancelToken` | `CancelToken` | ❌ | Request cancellation token |
 

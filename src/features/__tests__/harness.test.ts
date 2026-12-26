@@ -22,7 +22,6 @@ const methods = Object.entries(client)
 // Untested before this rule existed. Only remove names from this list.
 const UNTESTED: string[] = [
   'fetchDomainList',
-  'fetchPublicationList',
   'fetchPublicationDetail',
   'fetchPressReleaseDetail',
   'fetchStaticTableList',

@@ -13,7 +13,6 @@ const result = await fetchVariableList({
   domain: '7200',
   lang: DataLanguage.ID,
   page: 1,
-  perPage: 10,
   subjectId: 3,
 })
 ```
@@ -25,7 +24,6 @@ const result = await fetchVariableList({
 | `domain` | `string` | ✅ | Kode domain BPS |
 | `lang` | `DataLanguage` | ❌ | Bahasa respons |
 | `page` | `number` | ❌ | Halaman (default: 1) |
-| `perPage` | `number` | ❌ | Item per halaman |
 | `subjectId` | `number` | ❌ | Filter berdasarkan ID subjek |
 | `year` | `number` | ❌ | Filter berdasarkan tahun |
 | `showExistingVariables` | `boolean` | ❌ | Hanya tampilkan variabel yang punya data pada domain terpilih |

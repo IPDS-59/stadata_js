@@ -13,7 +13,6 @@ const result = await fetchInfographicList({
   domain: '7200',
   lang: DataLanguage.ID,
   page: 1,
-  perPage: 10,
   keyword: 'inflasi',
 })
 
@@ -30,7 +29,6 @@ result.match(
 | `domain` | `string` | ✅ | Kode domain BPS |
 | `lang` | `DataLanguage` | ❌ | Bahasa respons |
 | `page` | `number` | ❌ | Halaman (default: 1) |
-| `perPage` | `number` | ❌ | Item per halaman |
 | `keyword` | `string` | ❌ | Kata kunci pencarian |
 | `cancelToken` | `CancelToken` | ❌ | Token untuk membatalkan request |
 

@@ -29,7 +29,6 @@ const result = await fetchDynamicTableList({
 | `verticalVariableId` | `number` | ❌ | ID variabel vertikal |
 | `derivedPeriodId` | `string` | ❌ | ID periode turunan. Format sama dengan `periodId` |
 | `page` | `number` | ❌ | Halaman |
-| `perPage` | `number` | ❌ | Item per halaman |
 | `cancelToken` | `CancelToken` | ❌ | Token untuk membatalkan request |
 
 ::: tip

@@ -13,7 +13,6 @@ const result = await fetchPressReleaseList({
   domain: '7200',
   lang: DataLanguage.EN,
   page: 1,
-  perPage: 10,
   keyword: 'inflation',
   year: 2024,
   month: 1,
@@ -27,7 +26,6 @@ const result = await fetchPressReleaseList({
 | `domain` | `string` | ✅ | BPS domain code |
 | `lang` | `DataLanguage` | ❌ | Response language |
 | `page` | `number` | ❌ | Page number (default: 1) |
-| `perPage` | `number` | ❌ | Items per page |
 | `keyword` | `string` | ❌ | Search keyword |
 | `month` | `number` | ❌ | Month filter (1-12) |
 | `year` | `number` | ❌ | Year filter |

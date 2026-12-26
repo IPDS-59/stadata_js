@@ -13,7 +13,6 @@ const result = await fetchNewsList({
   domain: '7200',
   lang: DataLanguage.EN,
   page: 1,
-  perPage: 10,
   keyword: 'census',
   newsCategoryId: 'Statistik Lain',
   year: 2024,
@@ -28,7 +27,6 @@ const result = await fetchNewsList({
 | `domain` | `string` | ✅ | BPS domain code |
 | `lang` | `DataLanguage` | ❌ | Response language |
 | `page` | `number` | ❌ | Page number (default: 1) |
-| `perPage` | `number` | ❌ | Items per page |
 | `keyword` | `string` | ❌ | Search keyword |
 | `newsCategoryId` | `string` | ❌ | `id` from the news category list, for example `'Statistik Lain'` |
 | `month` | `number` | ❌ | Month filter (1-12) |
