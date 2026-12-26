@@ -20,11 +20,18 @@ export function useSdgs(client?: StadataClient): UseSdgs {
   const path = (model: string): string => `/list/model/${model}/domain/0000`;
 
   return {
-    fetchSdgList: ({ goal, page, cancelToken } = {}) =>
-      getList(networkClient, withQuery(path('sdgs'), { goal, page }), toSdgIndicator, {
+    fetchSdgList: ({ goal, page, perPage, cancelToken } = {}) =>
+      getList(
+        networkClient,
+        withQuery(path('sdgs'), { goal, page, perpage: perPage }),
+        toSdgIndicator,
+        {
+          cancelToken,
+        }
+      ),
+    fetchSddsList: ({ page, perPage, cancelToken } = {}) =>
+      getList(networkClient, withQuery(path('sdds'), { page, perpage: perPage }), toSddsIndicator, {
         cancelToken,
       }),
-    fetchSddsList: ({ page, cancelToken } = {}) =>
-      getList(networkClient, withQuery(path('sdds'), { page }), toSddsIndicator, { cancelToken }),
   };
 }

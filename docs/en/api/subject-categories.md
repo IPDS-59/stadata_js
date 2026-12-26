@@ -22,7 +22,6 @@ const result = await fetchSubjectCategoryList({
 | `domain` | `string` | ✅ | BPS domain code |
 | `lang` | `DataLanguage` | ❌ | Response language |
 | `page` | `number` | ❌ | Page number |
-| `perPage` | `number` | ❌ | Items per page |
 | `cancelToken` | `CancelToken` | ❌ | Request cancellation token |
 
 ## Data Type

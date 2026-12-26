@@ -13,7 +13,6 @@ const result = await fetchDomainList({
   type: DomainType.ALL,
   lang: DataLanguage.EN,
   page: 1,
-  perPage: 10,
 })
 
 result.match(
@@ -29,7 +28,6 @@ result.match(
 | `type` | `DomainType` | ✅ | Domain type |
 | `lang` | `DataLanguage` | ❌ | Response language |
 | `page` | `number` | ❌ | Page number (default: 1) |
-| `perPage` | `number` | ❌ | Items per page |
 | `provinceCode` | `string` | ❌ | Province code (required when `type` is `REGENCY_BY_PROVINCE`) |
 | `keyword` | `string` | ❌ | Search keyword |
 | `cancelToken` | `CancelToken` | ❌ | Request cancellation token |
