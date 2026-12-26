@@ -85,3 +85,5 @@ The docs workflow installs with `pnpm install --frozen-lockfile`, CI uses `npm c
 7. A missing record returns `NotFoundFailure`, never `ok()` with empty fields.
 8. Add a new composable to `createStadataClient` and the README table.
 9. A removed or renamed method is a breaking change: major version, migration notes, and a BREAKING CHANGES entry in the changelog (the generator omits it).
+
+Coverage thresholds in `jest.config.js` sit just under the measured coverage. Raise them when coverage rises. Never lower them to make CI pass.

@@ -38,6 +38,19 @@ export interface RequestOptions {
 }
 
 /**
+ * BPS sends some errors with HTTP 200: a rate limit, an unavailable service or an error page.
+ * A "not found" reply also says `Error`, but carries `data-availability`, and is left alone.
+ */
+function errorInBody(body: unknown): string | null {
+  if (Array.isArray(body)) {
+    return 'Unexpected reply from the server';
+  }
+  const reply = (body || {}) as Record<string, unknown>;
+  const failed = String(reply.status).toLowerCase() === 'error' && !reply['data-availability'];
+  return failed ? String(reply.message || 'Server error') : null;
+}
+
+/**
  * Network client using fetch API
  */
 export class NetworkClient {
@@ -177,7 +190,8 @@ export class NetworkClient {
 
       // Parse JSON response
       const data = (await processedResponse.json()) as T;
-      return ok(data);
+      const problem = errorInBody(data);
+      return problem === null ? ok(data) : err(new ServerFailure(problem));
     } catch (error) {
       return err(await this.handleError(error, options.cancelToken));
     }
