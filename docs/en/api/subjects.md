@@ -28,30 +28,6 @@ const result = await fetchSubjectList({
 | `subjectCategoryId` | `number` | ❌ | Filter by subject category ID (`subcat`) |
 | `cancelToken` | `CancelToken` | ❌ | Request cancellation token |
 
-## View Subject
-
-::: warning Detail is not available
-The BPS server has no detail endpoint for this data, so `view.subject` does not return a correct record. Use the list method and find the ID you need.
-:::
-
-```typescript
-const { fetchSubjectDetail } = useSubjects()
-
-const result = await fetchSubjectDetail({
-  id: 1,
-  domain: '7200',
-  lang: DataLanguage.EN,
-})
-```
-
-### Parameters
-
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `id` | `string \| number` | ✅ | Subject ID |
-| `domain` | `string` | ✅ | BPS domain code |
-| `lang` | `DataLanguage` | ❌ | Response language |
-
 ## Data Type
 
 ```typescript

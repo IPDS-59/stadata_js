@@ -11,10 +11,6 @@ import { ApiFailure } from '../core/failures';
 export interface UseNews {
   fetchNewsList: (params: NewsListParams) => Promise<Result<ListResult<News>, ApiFailure>>;
   fetchNewsDetail: (params: ViewParams) => Promise<Result<News, ApiFailure>>;
-  /** @deprecated Use `fetchNewsList`. */
-  fetchNewList: UseNews['fetchNewsList'];
-  /** @deprecated Use `fetchNewsDetail`. */
-  fetchNewDetail: UseNews['fetchNewsDetail'];
 }
 
 export function useNews(client?: StadataClient): UseNews {
@@ -28,7 +24,5 @@ export function useNews(client?: StadataClient): UseNews {
   return {
     fetchNewsList,
     fetchNewsDetail,
-    fetchNewList: fetchNewsList,
-    fetchNewDetail: fetchNewsDetail,
   };
 }

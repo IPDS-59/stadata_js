@@ -2,7 +2,7 @@ import { Injector } from '../../../core/di';
 import { NetworkClient } from '../../../core/network';
 import { VariableRemoteDataSource } from '../data/datasources';
 import { VariableRepositoryImpl } from '../data/repositories';
-import { GetAllVariables, GetVariableById } from '../domain/usecases';
+import { GetAllVariables } from '../domain/usecases';
 
 /**
  * Dependency injector for Variable feature
@@ -11,7 +11,6 @@ export class VariableInjector {
   private static readonly REMOTE_DATA_SOURCE = 'VariableRemoteDataSource';
   private static readonly REPOSITORY = 'VariableRepository';
   private static readonly GET_ALL_USE_CASE = 'GetAllVariables';
-  private static readonly GET_BY_ID_USE_CASE = 'GetVariableById';
 
   /**
    * Registers all Variable dependencies
@@ -34,11 +33,6 @@ export class VariableInjector {
       const repository = injector.resolve<VariableRepositoryImpl>(this.REPOSITORY);
       return new GetAllVariables(repository);
     });
-
-    injector.registerFactory(this.GET_BY_ID_USE_CASE, () => {
-      const repository = injector.resolve<VariableRepositoryImpl>(this.REPOSITORY);
-      return new GetVariableById(repository);
-    });
   }
 
   /**
@@ -46,12 +40,5 @@ export class VariableInjector {
    */
   static getAllVariablesUseCase(injector: Injector): GetAllVariables {
     return injector.resolve<GetAllVariables>(this.GET_ALL_USE_CASE);
-  }
-
-  /**
-   * Gets the GetVariableById use case
-   */
-  static getVariableByIdUseCase(injector: Injector): GetVariableById {
-    return injector.resolve<GetVariableById>(this.GET_BY_ID_USE_CASE);
   }
 }

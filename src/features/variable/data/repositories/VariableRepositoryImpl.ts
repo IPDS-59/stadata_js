@@ -1,7 +1,7 @@
 import { Result } from 'neverthrow';
 import { ApiFailure, ParseFailure } from '../../../../core/failures';
 import { ListResult } from '../../../../shared/domain/entities';
-import { VariableListParams, ViewParams } from '../../../../types';
+import { VariableListParams } from '../../../../types';
 import { Variable } from '../../domain/entities';
 import { VariableRepository } from '../../domain/repositories';
 import { VariableRemoteDataSource } from '../datasources';
@@ -52,27 +52,6 @@ export class VariableRepositoryImpl implements VariableRepository {
       } catch (error) {
         throw new ParseFailure(
           `Failed to parse variable: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
-  }
-
-  async getById(params: ViewParams): Promise<Result<Variable, ApiFailure>> {
-    const result = await this.remoteDataSource.getById(params);
-
-    return result.map((response) => {
-      try {
-        if (response.data.length === 0) {
-          throw new ParseFailure('Variable not found');
-        }
-        const variableData = response.data[0];
-        if (!variableData) {
-          throw new ParseFailure('Variable data is empty');
-        }
-        return Variable.fromJson(variableData);
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse variable data: ${error instanceof Error ? error.message : 'Unknown error'}`
         );
       }
     });

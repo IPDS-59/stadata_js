@@ -28,30 +28,6 @@ const result = await fetchStrategicIndicatorList({
 | `variableId` | `number` | ❌ | Filter by variable ID |
 | `cancelToken` | `CancelToken` | ❌ | Request cancellation token |
 
-## View Strategic Indicator
-
-::: warning Detail is not available
-The BPS server has no detail endpoint for this data, so `view.strategicIndicator` does not return a correct record. Use the list method and find the ID you need.
-:::
-
-```typescript
-const { fetchStrategicIndicatorDetail } = useStrategicIndicators()
-
-const result = await fetchStrategicIndicatorDetail({
-  id: 'indicator-id',
-  domain: '7200',
-  lang: DataLanguage.EN,
-})
-```
-
-### Parameters
-
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `id` | `string \| number` | ✅ | Indicator ID |
-| `domain` | `string` | ✅ | BPS domain code |
-| `lang` | `DataLanguage` | ❌ | Response language |
-
 ## Data Type
 
 ```typescript

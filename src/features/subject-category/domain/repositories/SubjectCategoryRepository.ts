@@ -1,7 +1,7 @@
 import { Result } from 'neverthrow';
 import { ApiFailure } from '../../../../core/failures';
 import { ListResult } from '../../../../shared/domain/entities';
-import { SubjectCategoryListParams, ViewParams } from '../../../../types';
+import { SubjectCategoryListParams } from '../../../../types';
 import { SubjectCategory } from '../entities';
 
 /**
@@ -14,9 +14,4 @@ export interface SubjectCategoryRepository {
   getAll(
     params?: SubjectCategoryListParams
   ): Promise<Result<ListResult<SubjectCategory>, ApiFailure>>;
-
-  /**
-   * Gets a subject category by ID
-   */
-  getById(params: ViewParams): Promise<Result<SubjectCategory, ApiFailure>>;
 }

@@ -1,7 +1,7 @@
 import { Result } from 'neverthrow';
 import { ApiFailure, ParseFailure } from '../../../../core/failures';
 import { ListResult } from '../../../../shared/domain/entities';
-import { StrategicIndicatorListParams, ViewParams } from '../../../../types';
+import { StrategicIndicatorListParams } from '../../../../types';
 import { StrategicIndicator } from '../../domain/entities';
 import { StrategicIndicatorRepository } from '../../domain/repositories';
 import { StrategicIndicatorRemoteDataSource } from '../datasources';
@@ -54,27 +54,6 @@ export class StrategicIndicatorRepositoryImpl implements StrategicIndicatorRepos
       } catch (error) {
         throw new ParseFailure(
           `Failed to parse strategic indicator: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
-  }
-
-  async getById(params: ViewParams): Promise<Result<StrategicIndicator, ApiFailure>> {
-    const result = await this.remoteDataSource.getById(params);
-
-    return result.map((response) => {
-      try {
-        if (response.data.length === 0) {
-          throw new ParseFailure('Strategic indicator not found');
-        }
-        const indicatorData = response.data[0];
-        if (!indicatorData) {
-          throw new ParseFailure('Strategic indicator data is empty');
-        }
-        return StrategicIndicator.fromJson(indicatorData);
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse strategic indicator data: ${error instanceof Error ? error.message : 'Unknown error'}`
         );
       }
     });

@@ -49,18 +49,33 @@ result.match(
 )
 ```
 
-## Migration from v1
+## Migration to v3
+
+Version 3 has these breaking changes:
+
+- Detail methods exist only where the BPS server has a detail endpoint: publications, press releases, news, static tables, infographics and statistic classifications.
+- Removed composable methods: `fetchSubjectDetail`, `fetchUnitDetail`, `fetchVariableDetail`, `fetchStrategicIndicatorDetail`. Use the list method and find the ID you need.
+- Removed `StadataJS` view methods: `subject`, `subjectCategory`, `variable`, `verticalVariable`, `unit`, `period`, `derivedPeriod`, `derivedVariable`, `strategicIndicator`, `newsCategory`, `census`.
+- `fetchNewList` and `fetchNewDetail` are now `fetchNewsList` and `fetchNewsDetail`.
+- A detail request for a missing ID returns `NotFoundFailure`.
+- The `StadataJS` class is deprecated and will be removed in v4.
+
+### From the `StadataJS` class (deprecated)
 
 ```typescript
-// v1 (deprecated)
 await StadataJS.init({ apiKey: 'key' })
-const stadata = StadataJS.instance
-const result = await stadata.list.publications({ domain: '7200', lang: DataLanguage.EN })
+const publications = await StadataJS.instance.list.publications({ domain: '7200' })
+```
 
-// v2
+### To composables
+
+```typescript
+import { initStadata, usePublications } from 'stadata-js'
+
 initStadata({ apiKey: 'key' })
+
 const { fetchPublicationList } = usePublications()
-const result = await fetchPublicationList({ domain: '7200', lang: DataLanguage.EN })
+const publications = await fetchPublicationList({ domain: '7200' })
 ```
 
 ## Advanced: Multiple Clients

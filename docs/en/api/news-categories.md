@@ -25,10 +25,6 @@ const result = await fetchNewsCategoryList({
 | `perPage` | `number` | ❌ | Items per page |
 | `cancelToken` | `CancelToken` | ❌ | Request cancellation token |
 
-::: warning Detail is not available
-The BPS server has no detail endpoint for this data, so `view.newsCategory` does not return a correct record. Use the list method and find the ID you need.
-:::
-
 ## Data Type
 
 ```typescript

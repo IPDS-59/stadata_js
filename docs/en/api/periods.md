@@ -31,10 +31,6 @@ const result = await fetchPeriodList({
 Use `variableId` when querying periods to use with `useDynamicTables()`.
 :::
 
-::: warning Detail is not available
-The BPS server has no detail endpoint for this data, so `view.period` does not return a correct record. Use the list method and find the ID you need.
-:::
-
 ## Data Type
 
 ```typescript

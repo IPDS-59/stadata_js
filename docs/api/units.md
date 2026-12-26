@@ -28,30 +28,6 @@ const result = await fetchUnitList({
 | `variableId` | `number` | ❌ | Filter berdasarkan ID variabel |
 | `cancelToken` | `CancelToken` | ❌ | Token untuk membatalkan request |
 
-## View Unit
-
-::: warning Detail tidak tersedia
-Server BPS tidak menyediakan endpoint detail untuk data ini, sehingga `view.unit` tidak mengembalikan data yang benar. Gunakan method list lalu cari ID yang dibutuhkan.
-:::
-
-```typescript
-const { fetchUnitDetail } = useUnits()
-
-const result = await fetchUnitDetail({
-  id: 1,
-  domain: '7200',
-  lang: DataLanguage.ID,
-})
-```
-
-### Parameter
-
-| Parameter | Tipe | Wajib | Keterangan |
-|-----------|------|-------|------------|
-| `id` | `string \| number` | ✅ | ID satuan |
-| `domain` | `string` | ✅ | Kode domain BPS |
-| `lang` | `DataLanguage` | ❌ | Bahasa respons |
-
 ## Tipe Data
 
 ```typescript

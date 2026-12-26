@@ -32,30 +32,6 @@ const result = await fetchVariableList({
 | `showDeleted` | `boolean` | ❌ | Deprecated alias for `showExistingVariables` for backward compatibility |
 | `cancelToken` | `CancelToken` | ❌ | Request cancellation token |
 
-## View Variable
-
-::: warning Detail is not available
-The BPS server has no detail endpoint for this data, so `view.variable` does not return a correct record. Use the list method and find the ID you need.
-:::
-
-```typescript
-const { fetchVariableDetail } = useVariables()
-
-const result = await fetchVariableDetail({
-  id: 1234,
-  domain: '7200',
-  lang: DataLanguage.EN,
-})
-```
-
-### Parameters
-
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `id` | `string \| number` | ✅ | Variable ID |
-| `domain` | `string` | ✅ | BPS domain code |
-| `lang` | `DataLanguage` | ❌ | Response language |
-
 ## Data Type
 
 ```typescript

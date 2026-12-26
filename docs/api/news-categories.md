@@ -27,10 +27,6 @@ const result = await fetchNewsCategoryList({
 | `perPage` | `number` | ❌ | Item per halaman |
 | `cancelToken` | `CancelToken` | ❌ | Token untuk membatalkan request |
 
-::: warning Detail tidak tersedia
-Server BPS tidak menyediakan endpoint detail untuk data ini, sehingga `view.newsCategory` tidak mengembalikan data yang benar. Gunakan method list lalu cari ID yang dibutuhkan.
-:::
-
 ## Tipe Data
 
 ```typescript

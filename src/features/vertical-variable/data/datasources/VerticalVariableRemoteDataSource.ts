@@ -2,7 +2,7 @@ import { Result } from 'neverthrow';
 import { NetworkClient } from '../../../../core/network';
 import { ApiFailure } from '../../../../core/failures';
 import { ApiEndpoint } from '../../../../core/constants';
-import { VerticalVariableListParams, ViewParams, ResponseData } from '../../../../types';
+import { VerticalVariableListParams, ResponseData } from '../../../../types';
 
 /**
  * Remote data source for vertical variable operations
@@ -36,28 +36,6 @@ export class VerticalVariableRemoteDataSource {
 
     const queryString = new URLSearchParams(queryParams).toString();
     const url = `${ApiEndpoint.VERTICAL_VARIABLE_LIST}${queryString ? `?${queryString}` : ''}`;
-
-    return this.client.get<ResponseData<Record<string, unknown>>>(url, {
-      cancelToken: params.cancelToken,
-    });
-  }
-
-  /**
-   * Gets a vertical variable by ID from the API
-   */
-  async getById(
-    params: ViewParams
-  ): Promise<Result<ResponseData<Record<string, unknown>>, ApiFailure>> {
-    const queryParams: Record<string, string> = {
-      domain: params.domain,
-    };
-
-    if (params.lang) {
-      queryParams['lang'] = params.lang;
-    }
-
-    const queryString = new URLSearchParams(queryParams).toString();
-    const url = `${ApiEndpoint.VERTICAL_VARIABLE_VIEW}/${params.id}${queryString ? `?${queryString}` : ''}`;
 
     return this.client.get<ResponseData<Record<string, unknown>>>(url, {
       cancelToken: params.cancelToken,

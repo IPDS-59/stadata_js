@@ -7,7 +7,8 @@ SDK menggunakan **Result Pattern** dari library [neverthrow](https://github.com/
 Setiap operasi async mengembalikan `Result<T, E>` — bukan melempar exception. Kamu harus secara eksplisit menangani kedua kemungkinan: sukses atau error.
 
 ```typescript
-const result = await stadata.list.domains({ lang: DataLanguage.ID });
+const { fetchDomainList } = useDomains();
+const result = await fetchDomainList({ lang: DataLanguage.ID });
 // result: Result<ListResult<Domain>, ApiFailure>
 ```
 
@@ -69,12 +70,12 @@ class ApiFailure {
 ## Contoh Lengkap
 
 ```typescript
-import { StadataJS, DataLanguage } from 'stadata-js';
+import { usePublications, DataLanguage } from 'stadata-js';
 
 async function fetchPublications(domain: string) {
-  const stadata = StadataJS.instance;
+  const { fetchPublicationList } = usePublications();
 
-  const result = await stadata.list.publications({
+  const result = await fetchPublicationList({
     domain,
     lang: DataLanguage.ID,
     page: 1,
@@ -99,7 +100,8 @@ async function fetchPublications(domain: string) {
 ## Async/Await dengan Error Handling
 
 ```typescript
-const result = await stadata.view.publication({
+const { fetchPublicationDetail } = usePublications();
+const result = await fetchPublicationDetail({
   id: 'some-id',
   domain: '7200',
   lang: DataLanguage.ID,
