@@ -502,3 +502,56 @@ export interface HsCodeListParams extends TradeReferenceParams {
   type?: number;
   keyword?: string;
 }
+
+export interface SimdasiParams {
+  cancelToken?: CancelToken;
+}
+
+export interface SimdasiParentParams extends SimdasiParams {
+  /** MFD code of the province or regency */
+  parent: string;
+}
+
+export interface SimdasiRegionParams extends SimdasiParams {
+  /** 7-digit MFD code */
+  regionCode: string;
+}
+
+export interface SimdasiTableListParams extends SimdasiRegionParams {
+  /** `mmsId` of a subject from `fetchSimdasiSubjectList` */
+  mmsId?: number;
+}
+
+export interface SimdasiMasterTableParams extends SimdasiParams {
+  tableId: string;
+}
+
+export interface SimdasiTableParams extends SimdasiRegionParams {
+  tableId: string;
+  year: number;
+}
+
+export interface SdgAccessParams {
+  cancelToken?: CancelToken;
+}
+
+export interface SdgIdParams extends SdgAccessParams {
+  id: number | string;
+}
+
+export interface SdgGoalListParams extends SdgAccessParams {
+  name?: string;
+}
+
+export interface SdgIndicatorListParams extends SdgAccessParams {
+  name?: string;
+  number?: string;
+  goalNumber?: number;
+}
+
+export interface SdgDatasetListParams extends SdgAccessParams {
+  page?: number;
+  perPage?: number;
+  name?: string;
+  goalNumber?: number;
+}

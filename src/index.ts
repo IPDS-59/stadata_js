@@ -129,3 +129,32 @@ export type {
   TradeReferenceParams,
   HsCodeListParams,
 } from './types';
+export type {
+  SimdasiRegion,
+  SimdasiSubject,
+  SimdasiTable,
+  SimdasiMasterTableDetail,
+  SimdasiTableDetail,
+} from './features/simdasi';
+export type {
+  SimdasiParams,
+  SimdasiParentParams,
+  SimdasiRegionParams,
+  SimdasiTableListParams,
+  SimdasiMasterTableParams,
+  SimdasiTableParams,
+} from './types';
+export type {
+  SdgGoal,
+  SdgAccessIndicator,
+  SdgDataset,
+  SdgDatasetValue,
+  SdgDatasetCatalogue,
+} from './features/sdg-access';
+export type {
+  SdgAccessParams,
+  SdgIdParams,
+  SdgGoalListParams,
+  SdgIndicatorListParams,
+  SdgDatasetListParams,
+} from './types';

@@ -84,3 +84,30 @@ await fetchHsCodeList({ type: 4, keyword: 'coffee' })
 | `limit` | `number` | Item per halaman |
 | `type` | `number` | Jenis kode HS (hanya `fetchHsCodeList`) |
 | `keyword` | `string` | Kata kunci (hanya `fetchHsCodeList`) |
+
+## Tipe Data Referensi
+
+```typescript
+interface TradeYear {
+  year: number;
+  description: string;
+}
+
+interface Port {
+  id: string;
+  name: string;
+  provinceId: string;
+  province: string;
+}
+
+interface Country {
+  id: string;
+  name: string;
+}
+
+interface HsCode {
+  id: string;
+  label: string;
+  edition: string;
+}
+```

@@ -26,3 +26,26 @@ const result = await fetchSddsList({ page: 1 })
 | Parameter | Type | Description |
 |---|---|---|
 | `page` | `number` | Page |
+
+## Data Types
+
+```typescript
+interface SdgIndicator {
+  id: string;
+  variableId: number;
+  title: string;
+  goal: string;
+  goalName: string;
+  subjectId: number;
+  subject: string;
+  unit: string | null;
+}
+
+interface SddsIndicator {
+  variableId: number;
+  title: string;
+  subjectId: number;
+  subject: string;
+  unit: string | null;
+}
+```

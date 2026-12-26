@@ -60,3 +60,46 @@ result.map((table) => table.html ?? table.dataContent)
 | `lang` | `DataLanguage` | Bahasa |
 
 Tabel statis (`source: "1"`) mengisi `html` dan `excelUrl`. Tabel dinamis (`source: "2"`) mengisi `dataContent` beserta daftar labelnya. Saat diuji, tabel dengan `source: "3"` mengembalikan error dari server BPS.
+
+## Tipe Data
+
+```typescript
+interface CsaSubjectCategory {
+  id: number;
+  title: string;
+}
+
+interface CsaSubject {
+  id: number;
+  title: string;
+  categoryId: number;
+  category: string;
+  tableCount: number;
+  description: string;
+}
+
+interface CsaTable {
+  id: string;
+  title: string;
+  subjectId: number;
+  subject: string;
+  categoryId: number;
+  category: string;
+  /** "1" is a static table, "2" a dynamic table. */
+  source: string;
+  updatedAt: string;
+}
+
+interface CsaTableDetail {
+  title: string;
+  updatedAt: string;
+  html: string | null;
+  excelUrl: string | null;
+  dataContent: Record<string, unknown> | null;
+  variables: Record<string, unknown>[];
+  derivedVariables: Record<string, unknown>[];
+  verticalVariables: Record<string, unknown>[];
+  years: Record<string, unknown>[];
+  derivedPeriods: Record<string, unknown>[];
+}
+```

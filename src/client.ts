@@ -26,6 +26,8 @@ import { useCensus } from './composables/useCensus';
 import { useTrade } from './composables/useTrade';
 import { useCsaTables } from './composables/useCsaTables';
 import { useSdgs } from './composables/useSdgs';
+import { useSimdasi } from './composables/useSimdasi';
+import { useSdgAccess } from './composables/useSdgAccess';
 
 /**
  * Configuration for createStadataClient
@@ -87,6 +89,8 @@ export interface StadataClientInstance extends StadataClient {
   useTrade: () => ReturnType<typeof useTrade>;
   useCsaTables: () => ReturnType<typeof useCsaTables>;
   useSdgs: () => ReturnType<typeof useSdgs>;
+  useSimdasi: () => ReturnType<typeof useSimdasi>;
+  useSdgAccess: () => ReturnType<typeof useSdgAccess>;
 }
 
 /**
@@ -146,5 +150,7 @@ export function createStadataClient(config: StadataClientConfig): StadataClientI
     useTrade: () => useTrade(client),
     useCsaTables: () => useCsaTables(client),
     useSdgs: () => useSdgs(client),
+    useSimdasi: () => useSimdasi(client),
+    useSdgAccess: () => useSdgAccess(client),
   };
 }
