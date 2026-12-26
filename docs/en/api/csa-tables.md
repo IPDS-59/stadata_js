@@ -60,3 +60,46 @@ result.map((table) => table.html ?? table.dataContent)
 | `lang` | `DataLanguage` | Language |
 
 A static table (`source: "1"`) fills `html` and `excelUrl`. A dynamic table (`source: "2"`) fills `dataContent` and its label lists. When tested, a table with `source: "3"` returned an error from the BPS server.
+
+## Data Types
+
+```typescript
+interface CsaSubjectCategory {
+  id: number;
+  title: string;
+}
+
+interface CsaSubject {
+  id: number;
+  title: string;
+  categoryId: number;
+  category: string;
+  tableCount: number;
+  description: string;
+}
+
+interface CsaTable {
+  id: string;
+  title: string;
+  subjectId: number;
+  subject: string;
+  categoryId: number;
+  category: string;
+  /** "1" is a static table, "2" a dynamic table. */
+  source: string;
+  updatedAt: string;
+}
+
+interface CsaTableDetail {
+  title: string;
+  updatedAt: string;
+  html: string | null;
+  excelUrl: string | null;
+  dataContent: Record<string, unknown> | null;
+  variables: Record<string, unknown>[];
+  derivedVariables: Record<string, unknown>[];
+  verticalVariables: Record<string, unknown>[];
+  years: Record<string, unknown>[];
+  derivedPeriods: Record<string, unknown>[];
+}
+```

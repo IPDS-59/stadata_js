@@ -17,3 +17,73 @@ await sdg.fetchSdgDatasetCatalogueDetail({ id: 5 })
 ```
 
 In a browser, the extra header causes a CORS preflight request. Call this service from a server.
+
+## Parameters
+
+```typescript
+interface SdgAccessParams {
+  cancelToken?: CancelToken;
+}
+
+interface SdgIdParams extends SdgAccessParams {
+  id: number | string;
+}
+
+interface SdgGoalListParams extends SdgAccessParams {
+  name?: string;
+}
+
+interface SdgIndicatorListParams extends SdgAccessParams {
+  name?: string;
+  number?: string;
+  goalNumber?: number;
+}
+
+interface SdgDatasetListParams extends SdgAccessParams {
+  page?: number;
+  perPage?: number;
+  name?: string;
+  goalNumber?: number;
+}
+```
+
+## Data Types
+
+```typescript
+interface SdgGoal {
+  id: number;
+  number: number;
+  name: string;
+  description: string;
+}
+
+interface SdgAccessIndicator {
+  id: number;
+  number: string;
+  name: string;
+  targetNumber: string;
+  targetName: string;
+  goal: SdgGoal;
+}
+
+interface SdgDataset {
+  id: number;
+  name: string;
+  indicators: SdgAccessIndicator[];
+  modifiedAt: string;
+}
+
+interface SdgDatasetValue {
+  period: string;
+  regionCode: string;
+  regionLevel: string;
+  regionName: string;
+  categories: { name: string; category: string }[];
+  value: string;
+}
+
+interface SdgDatasetCatalogue {
+  values: SdgDatasetValue[];
+  metadata: Record<string, unknown>;
+}
+```

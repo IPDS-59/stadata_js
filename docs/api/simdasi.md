@@ -53,3 +53,87 @@ await fetchSimdasiMasterTableDetail({ tableId: 'UFpWMmJZOVZlZTJnc1pXaHhDV1hPQT09
 ```
 
 Wilayah atau tabel yang tidak ditemukan mengembalikan `NotFoundFailure`.
+
+## Parameter
+
+```typescript
+interface SimdasiParams {
+  cancelToken?: CancelToken;
+}
+
+interface SimdasiParentParams extends SimdasiParams {
+  /** MFD code of the province or regency */
+  parent: string;
+}
+
+interface SimdasiRegionParams extends SimdasiParams {
+  /** 7-digit MFD code */
+  regionCode: string;
+}
+
+interface SimdasiTableListParams extends SimdasiRegionParams {
+  /** `mmsId` of a subject from `fetchSimdasiSubjectList` */
+  mmsId?: number;
+}
+
+interface SimdasiMasterTableParams extends SimdasiParams {
+  tableId: string;
+}
+
+interface SimdasiTableParams extends SimdasiRegionParams {
+  tableId: string;
+  year: number;
+}
+```
+
+## Tipe Data
+
+```typescript
+interface SimdasiRegion {
+  /** 7-digit MFD code, used as `regionCode` */
+  code: string;
+  name: string;
+  level: string;
+}
+
+interface SimdasiSubject {
+  id: string;
+  /** Numeric subject id. Filter tables with this one, not with `id`. */
+  mmsId: number;
+  chapter: string;
+  title: string;
+  titleEn: string;
+  tableIds: string[];
+}
+
+interface SimdasiTable {
+  id: string;
+  code: string;
+  title: string;
+  titleEn: string;
+  subject: string;
+  mmsId: number;
+  /** Years with data. Empty for master tables. */
+  years: number[];
+}
+
+interface SimdasiMasterTableDetail {
+  title: string;
+  titleEn: string;
+  level: string;
+  subject: string;
+  columns: Record<string, unknown>;
+}
+
+interface SimdasiTableDetail {
+  title: string;
+  titleEn: string;
+  year: number;
+  region: string;
+  columns: Record<string, unknown>;
+  rows: Record<string, unknown>[];
+  availableYears: number[];
+  source: string;
+  notes: string;
+}
+```

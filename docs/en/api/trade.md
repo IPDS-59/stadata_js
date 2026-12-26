@@ -77,3 +77,30 @@ await fetchHsCodeList({ type: 4, keyword: 'coffee' })
 | `limit` | `number` | Items per page |
 | `type` | `number` | HS code type (`fetchHsCodeList` only) |
 | `keyword` | `string` | Keyword (`fetchHsCodeList` only) |
+
+## Reference List Types
+
+```typescript
+interface TradeYear {
+  year: number;
+  description: string;
+}
+
+interface Port {
+  id: string;
+  name: string;
+  provinceId: string;
+  province: string;
+}
+
+interface Country {
+  id: string;
+  name: string;
+}
+
+interface HsCode {
+  id: string;
+  label: string;
+  edition: string;
+}
+```
