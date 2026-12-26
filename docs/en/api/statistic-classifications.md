@@ -15,7 +15,7 @@ const { fetchStatisticClassificationList } = useStatisticClassifications()
 
 const result = await fetchStatisticClassificationList({
   lang: DataLanguage.EN,
-  type: ClassificationType.KBLI2020,
+  type: ClassificationType.KBLI_2020,
   keyword: 'agriculture',
   page: 1,
   perPage: 10,
@@ -27,7 +27,7 @@ const result = await fetchStatisticClassificationList({
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `lang` | `DataLanguage` | ❌ | Response language |
-| `type` | `ClassificationType` | ❌ | Classification type (default: KBLI2020) |
+| `type` | `ClassificationType` | ❌ | Classification type (default: KBLI_2020) |
 | `level` | `ClassificationLevel` | ❌ | Classification level filter |
 | `keyword` | `string` | ❌ | Search keyword |
 | `page` | `number` | ❌ | Page number |
@@ -38,12 +38,12 @@ const result = await fetchStatisticClassificationList({
 
 ```typescript
 enum ClassificationType {
-  KBLI2009 = 'kbli2009',
-  KBLI2015 = 'kbli2015',
-  KBLI2017 = 'kbli2017',
-  KBLI2020 = 'kbli2020',
-  KBLI2025 = 'kbli2025', // BPS Regulation No. 7/2025, effective Dec 18 2025
-  KBKI2015 = 'kbki2015',
+  KBLI_2009 = 'kbli2009',
+  KBLI_2015 = 'kbli2015',
+  KBLI_2017 = 'kbli2017',
+  KBLI_2020 = 'kbli2020',
+  KBLI_2025 = 'kbli2025', // BPS Regulation No. 7/2025, effective Dec 18 2025
+  KBKI_2015 = 'kbki2015',
 }
 ```
 

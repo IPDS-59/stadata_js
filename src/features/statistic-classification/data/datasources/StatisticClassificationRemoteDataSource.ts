@@ -54,17 +54,8 @@ export class StatisticClassificationRemoteDataSource {
   async getById(
     params: ViewParams & { type?: ClassificationType }
   ): Promise<Result<ResponseData<Record<string, unknown>>, ApiFailure>> {
-    const queryParams: Record<string, string> = {
-      id: params.id.toString(),
-    };
-
-    if (params.lang) {
-      queryParams['lang'] = params.lang;
-    }
-
-    const queryString = new URLSearchParams(queryParams).toString();
     const classificationType = params.type || ClassificationType.KBLI_2020;
-    const url = `${ApiEndpoint.statisticClassification(classificationType)}${queryString ? `?${queryString}` : ''}`;
+    const url = `${ApiEndpoint.statisticClassificationView(classificationType)}/lang/${params.lang || 'ind'}/id/${encodeURIComponent(String(params.id))}`;
 
     return this.client.get<ResponseData<Record<string, unknown>>>(url, {
       cancelToken: params.cancelToken,

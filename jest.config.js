@@ -22,11 +22,12 @@ module.exports = {
     '!src/core/network/http_client.ts',
   ],
   coverageThreshold: {
+    // Set just under the measured coverage. Raise them when coverage rises, never lower them.
     global: {
-      branches: 4,
-      functions: 4,
-      lines: 4,
-      statements: 4,
+      branches: 39,
+      functions: 36,
+      lines: 40,
+      statements: 40,
     },
   },
   coverageReporters: ['text', 'lcov', 'json', 'json-summary', 'html'],
