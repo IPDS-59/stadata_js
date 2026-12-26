@@ -30,7 +30,7 @@ export class News extends BaseEntity {
     return new News(
       String(json.news_id || json.id || ''),
       String(json.title || ''),
-      String(json.news_content || json.content || ''),
+      String(json.news || json.news_content || json.content || ''),
       String(json.rl_date || json.releaseDate || ''),
       Number(json.category_id || json.categoryId || 0),
       json.picture ? String(json.picture) : null
