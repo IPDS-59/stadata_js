@@ -66,5 +66,6 @@ class StaticTable {
   size: string;
   updatedAt: string;
   excelUrl: string;
+  html: string | null;         // hanya pada detail
 }
 ```

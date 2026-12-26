@@ -10,7 +10,9 @@ export class StaticTable extends BaseEntity {
     public readonly subjectId: number,
     public readonly size: string,
     public readonly updatedAt: string,
-    public readonly excelUrl: string
+    public readonly excelUrl: string,
+    /** HTML of the table. Only the detail reply carries it. */
+    public readonly html: string | null = null
   ) {
     super();
   }
@@ -30,10 +32,11 @@ export class StaticTable extends BaseEntity {
     return new StaticTable(
       String(json.table_id || json.id || ''),
       String(json.title || ''),
-      Number(json.subj_id || json.subjectId || 0),
+      Number(json.subj_id || json.sub_id || json.subjectId || 0),
       String(json.size || ''),
       String(json.updt_date || json.updatedAt || ''),
-      String(json.excel || json.excelUrl || '')
+      String(json.excel || json.excelUrl || ''),
+      json.table ? String(json.table) : null
     );
   }
 }

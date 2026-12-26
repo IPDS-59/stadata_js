@@ -33,18 +33,22 @@ export async function getBody(
   );
 }
 
-/** GET a paginated list: `data[0]` is the page information, `data[1]` the rows. */
-export async function getList<T>(
-  client: NetworkClient,
-  url: string,
-  fromJson: (json: Json) => T,
-  options?: RequestOptions
-): Promise<Result<ListResult<T>, ApiFailure>> {
-  const result = await getBody(client, url, options);
-  return result.map((body) => {
-    const [page, rows] = Array.isArray(body.data) ? (body.data as [Json?, Json[]?]) : [];
-    const items = (rows || []).map(fromJson);
-    return new ListResult(
+/**
+ * A paginated reply: `data[0]` is the page information, `data[1]` the rows.
+ * A reply without rows carries `data: ""`, which is an empty list.
+ */
+export function parseList<T>(
+  response: unknown,
+  fromJson: (json: Json) => T
+): Result<ListResult<T>, ApiFailure> {
+  const body = (response || {}) as Json;
+  if (body.status === 'Error') {
+    return err(new ServerFailure(String(body.message || '')));
+  }
+  const [page, rows] = Array.isArray(body.data) ? (body.data as [Json?, Json[]?]) : [];
+  const items = (rows || []).map(fromJson);
+  return ok(
+    new ListResult(
       items,
       new Pagination(
         Number(page?.page || 1),
@@ -53,6 +57,17 @@ export async function getList<T>(
         Number(page?.pages || 0),
         Number(page?.count || items.length)
       )
-    );
-  });
+    )
+  );
+}
+
+/** GET a paginated list. */
+export async function getList<T>(
+  client: NetworkClient,
+  url: string,
+  fromJson: (json: Json) => T,
+  options?: RequestOptions
+): Promise<Result<ListResult<T>, ApiFailure>> {
+  const result = await getBody(client, url, options);
+  return result.andThen((body) => parseList(body, fromJson));
 }
