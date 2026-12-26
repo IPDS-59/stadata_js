@@ -50,3 +50,48 @@ describe('CSA tables, SDGs and trade reference lists', () => {
     expect(result._unsafeUnwrapErr()).toBeInstanceOf(NotFoundFailure);
   });
 });
+
+describe('every new method', () => {
+  const trade = client.useTrade();
+  const csa = client.useCsaTables();
+  const sdgs = client.useSdgs();
+
+  it.each([
+    [(): Promise<unknown> => trade.fetchTradeYearList(), '/list/model/year-exim-data?'],
+    [(): Promise<unknown> => trade.fetchPortList(), '/list/model/port?'],
+    [(): Promise<unknown> => trade.fetchCountryList(), '/list/model/country?'],
+    [
+      (): Promise<unknown> => trade.fetchHsCodeList({ type: 4, keyword: 'tea' }),
+      '/hs-code?type=4&keyword=tea&',
+    ],
+    [
+      (): Promise<unknown> => csa.fetchCsaSubjectCategoryList({ domain: '0000' }),
+      '/subcatcsa/domain/0000?',
+    ],
+    [
+      (): Promise<unknown> => csa.fetchCsaSubjectList({ domain: '0000', subjectCategoryId: 514 }),
+      '/subjectcsa/domain/0000?subcat=514&',
+    ],
+    [
+      (): Promise<unknown> => csa.fetchCsaTableList({ domain: '0000', subjectId: 519, perPage: 2 }),
+      '/tablestatistic/domain/0000?subject=519&perpage=2&',
+    ],
+    [(): Promise<unknown> => sdgs.fetchSdgList(), '/sdgs/domain/0000?'],
+    [(): Promise<unknown> => sdgs.fetchSddsList({ page: 2 }), '/sdds/domain/0000?page=2&'],
+  ])('requests %#: %s', async (call, expected) => {
+    respond({ status: 'OK', data: [{ page: 1 }, [{}]] });
+
+    const result = await call();
+
+    expect(lastUrl).toContain(expected);
+    expect(result).toMatchObject({ value: { data: [expect.anything()] } });
+  });
+
+  it('returns an empty list when the reply has no rows', async () => {
+    respond({ status: 'OK', 'data-availability': 'list-not-available', data: '' });
+
+    const result = await sdgs.fetchSddsList();
+
+    expect(result._unsafeUnwrap().data).toEqual([]);
+  });
+});
