@@ -4,9 +4,11 @@ import { PublicationRepositoryImpl } from '../../features/publication/data/repos
 import { NewsRemoteDataSource } from '../../features/news/data/datasources/NewsRemoteDataSource';
 import { NotFoundFailure } from '../failures';
 
-const respond = (body: unknown): jest.Mock => {
-  const fetchMock = jest.fn().mockResolvedValue({ ok: true, json: async () => body });
-  global.fetch = fetchMock;
+const respond = (body: unknown): jest.Mock<Promise<unknown>, [string]> => {
+  const fetchMock = jest
+    .fn<Promise<unknown>, [string]>()
+    .mockResolvedValue({ ok: true, json: () => Promise.resolve(body) });
+  global.fetch = fetchMock as unknown as typeof fetch;
   return fetchMock;
 };
 
