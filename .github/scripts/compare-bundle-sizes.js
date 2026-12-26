@@ -118,7 +118,7 @@ function compareSizes() {
 
   // Add feature breakdown
   try {
-    const featureData = analyzeBundleByFeature();
+    const featureData = prSize.features || analyzeBundleByFeature();
     if (featureData && featureData.features && featureData.features.length > 0) {
       output += generateFeatureTable(featureData);
     }

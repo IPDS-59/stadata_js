@@ -6,6 +6,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { analyzeBundleByFeature } = require('./analyze-bundle-by-feature');
 
 const mode = process.argv[2] || 'pr';
 
@@ -62,6 +63,8 @@ function analyzeBundleSize() {
 
   const result = {
     total: totalSize,
+    // Read now, while this branch is checked out. The comparison runs on the base checkout.
+    features: fs.existsSync(path.join(process.cwd(), 'dist')) ? analyzeBundleByFeature() : null,
     totalFormatted: formatBytes(totalSize),
     files: allFiles.map((file) => ({
       path: file.path,
