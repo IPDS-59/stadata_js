@@ -67,7 +67,9 @@ class News {
   title: string;
   content: string;
   releaseDate: string;
-  categoryId: number;
+  categoryId: number;          // selalu 0, gunakan categoryKey
+  categoryKey: string | null;
+  categoryName: string | null;
   picture: string | null;
 }
 ```

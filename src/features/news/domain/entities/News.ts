@@ -10,7 +10,10 @@ export class News extends BaseEntity {
     public readonly content: string,
     public readonly releaseDate: string,
     public readonly categoryId: number,
-    public readonly picture: string | null
+    public readonly picture: string | null,
+    /** Category id as the server sends it, for example "Siaran Pers". Use it as `newsCategoryId`. */
+    public readonly categoryKey: string | null = null,
+    public readonly categoryName: string | null = null
   ) {
     super();
   }
@@ -33,7 +36,9 @@ export class News extends BaseEntity {
       String(json.news || json.news_content || json.content || ''),
       String(json.rl_date || json.releaseDate || ''),
       Number(json.category_id || json.categoryId || 0),
-      json.picture ? String(json.picture) : null
+      json.picture ? String(json.picture) : null,
+      json.newscat_id || json.news_type ? String(json.newscat_id || json.news_type) : null,
+      json.newscat_name ? String(json.newscat_name) : null
     );
   }
 }

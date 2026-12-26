@@ -1,5 +1,6 @@
+import { parseList } from '../../../../core/utils';
 import { Result } from 'neverthrow';
-import { ApiFailure, ParseFailure } from '../../../../core/failures';
+import { ApiFailure } from '../../../../core/failures';
 import { ListResult } from '../../../../shared/domain/entities';
 import { PeriodListParams } from '../../../../types';
 import { Period } from '../../domain/entities';
@@ -15,45 +16,6 @@ export class PeriodRepositoryImpl implements PeriodRepository {
   async getAll(params: PeriodListParams): Promise<Result<ListResult<Period>, ApiFailure>> {
     const result = await this.remoteDataSource.getAll(params);
 
-    return result.map((response) => {
-      try {
-        // BPS API returns data in format: data[0] = pagination info, data[1] = array of items
-        // Validate that response.data exists and is an array with at least 2 elements
-        if (!response.data || !Array.isArray(response.data) || response.data.length < 2) {
-          throw new ParseFailure('Invalid response structure: missing or invalid data array');
-        }
-
-        const paginationInfo = response.data[0];
-        const periodsData = response.data[1] as unknown as Record<string, unknown>[];
-
-        if (!paginationInfo || !periodsData) {
-          throw new ParseFailure('Invalid response structure');
-        }
-
-        const periods = periodsData.map((item) => Period.fromJson(item));
-
-        // Calculate fallback values for missing pagination fields
-        const count = Number(paginationInfo.count) || periodsData.length;
-        const perPage = Number(paginationInfo.per_page) || count;
-
-        return ListResult.fromJson(
-          {
-            data: periods,
-            pagination: {
-              page: Number(paginationInfo.page || 1),
-              per_page: perPage,
-              total: Number(paginationInfo.total || 0),
-              pages: Number(paginationInfo.pages || 1),
-              count: count,
-            },
-          },
-          (json: Record<string, unknown>) => Period.fromJson(json)
-        );
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse period: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
+    return result.andThen((response) => parseList(response, (json) => Period.fromJson(json)));
   }
 }
