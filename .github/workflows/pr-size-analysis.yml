@@ -86,13 +86,8 @@ jobs:
       - name: Compare bundle sizes
         id: compare
         run: |
-          # Use PR scripts if base doesn't have them
-          if [ ! -f ".github/scripts/compare-bundle-sizes.js" ]; then
-            echo "Using PR scripts for comparison"
-            node /tmp/pr-scripts/compare-bundle-sizes.js pr-size.json base-size.json > size-diff.md
-          else
-            node .github/scripts/compare-bundle-sizes.js pr-size.json base-size.json > size-diff.md
-          fi
+          # Always use the PR scripts, so a change to the report shows on its own PR
+          node /tmp/pr-scripts/compare-bundle-sizes.js pr-size.json base-size.json > size-diff.md
           cat size-diff.md
 
       - name: Post size analysis comment
