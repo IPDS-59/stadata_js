@@ -73,7 +73,7 @@
     "ts-jest": "^29.4.15",
     "tsup": "^9.0.0",
     "typescript": "^6.0.3",
-    "vitepress": "^1.6.4"
+    "vitepress": "2.0.0-alpha.21"
   },
   "dependencies": {
     "neverthrow": "^8.2.0"
@@ -83,7 +83,12 @@
   },
   "overrides": {
     "glob": "^14.0.9",
-    "minimatch": "^11.0.27",
-    "vite": "^6.4.6"
+    "minimatch": "^11.0.27"
+  },
+  "pnpm": {
+    "overrides": {
+      "glob": "^14.0.9",
+      "minimatch": "^11.0.27"
+    }
   }
 }
