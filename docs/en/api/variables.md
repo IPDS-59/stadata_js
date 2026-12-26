@@ -34,6 +34,10 @@ const result = await fetchVariableList({
 
 ## View Variable
 
+::: warning Detail is not available
+The BPS server has no detail endpoint for this data, so `view.variable` does not return a correct record. Use the list method and find the ID you need.
+:::
+
 ```typescript
 const { fetchVariableDetail } = useVariables()
 

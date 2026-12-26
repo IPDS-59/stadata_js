@@ -30,6 +30,10 @@ const result = await fetchDerivedVariableList({
 | `verticalGroup` | `number` | ❌ | Filter berdasarkan ID grup variabel vertikal |
 | `cancelToken` | `CancelToken` | ❌ | Token untuk membatalkan request |
 
+::: warning Detail tidak tersedia
+Server BPS tidak menyediakan endpoint detail untuk data ini, sehingga `view.derivedVariable` tidak mengembalikan data yang benar. Gunakan method list lalu cari ID yang dibutuhkan.
+:::
+
 ## Tipe Data
 
 ```typescript

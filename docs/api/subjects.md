@@ -30,6 +30,10 @@ const result = await fetchSubjectList({
 
 ## View Subject
 
+::: warning Detail tidak tersedia
+Server BPS tidak menyediakan endpoint detail untuk data ini, sehingga `view.subject` tidak mengembalikan data yang benar. Gunakan method list lalu cari ID yang dibutuhkan.
+:::
+
 ```typescript
 const { fetchSubjectDetail } = useSubjects()
 

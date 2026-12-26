@@ -30,6 +30,10 @@ const result = await fetchUnitList({
 
 ## View Unit
 
+::: warning Detail tidak tersedia
+Server BPS tidak menyediakan endpoint detail untuk data ini, sehingga `view.unit` tidak mengembalikan data yang benar. Gunakan method list lalu cari ID yang dibutuhkan.
+:::
+
 ```typescript
 const { fetchUnitDetail } = useUnits()
 

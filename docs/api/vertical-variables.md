@@ -29,6 +29,10 @@ const result = await fetchVerticalVariableList({
 | `variableId` | `number` | ❌ | Filter berdasarkan ID variabel |
 | `cancelToken` | `CancelToken` | ❌ | Token untuk membatalkan request |
 
+::: warning Detail tidak tersedia
+Server BPS tidak menyediakan endpoint detail untuk data ini, sehingga `view.verticalVariable` tidak mengembalikan data yang benar. Gunakan method list lalu cari ID yang dibutuhkan.
+:::
+
 ## Tipe Data
 
 ```typescript

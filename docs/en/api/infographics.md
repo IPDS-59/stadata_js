@@ -29,12 +29,31 @@ const result = await fetchInfographicList({
 | `keyword` | `string` | ❌ | Search keyword |
 | `cancelToken` | `CancelToken` | ❌ | Request cancellation token |
 
+## View Infographic
+
+::: info Since 2.7.0
+This method returns `NotFoundFailure` when the ID does not exist. Earlier versions returned an empty record.
+:::
+
+Infographic detail is available through the `StadataJS` class:
+
+```typescript
+import { StadataJS } from 'stadata-js'
+
+StadataJS.init({ apiKey: 'your-api-key' })
+
+const result = await StadataJS.instance.view.infographic({ id: 1313, domain: '0000' })
+```
+
 ## Data Type
 
 ```typescript
 class Infographic {
   id: string;
   title: string;
-  image: string;   // Image URL
+  image: string;
+  category: number;
+  downloadUrl: string;
+  description: string | null;
 }
 ```

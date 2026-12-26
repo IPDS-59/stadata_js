@@ -4,6 +4,10 @@ BPS classification systems — KBLI (Indonesian Standard Industrial Classificati
 
 ## List Statistic Classifications
 
+::: warning Not working at the moment
+When tested on December 26, 2026, the classification list and detail returned no data. The official BPS list endpoint answered "This service is currently unavailable".
+:::
+
 ```typescript
 import { useStatisticClassifications, DataLanguage, ClassificationType } from 'stadata-js'
 

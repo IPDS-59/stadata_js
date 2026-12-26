@@ -15,7 +15,7 @@ const result = await fetchNewsList({
   page: 1,
   perPage: 10,
   keyword: 'sensus',
-  newsCategoryId: '1',
+  newsCategoryId: 'Statistik Lain',
   year: 2024,
   month: 1,
 })
@@ -30,12 +30,16 @@ const result = await fetchNewsList({
 | `page` | `number` | ❌ | Halaman (default: 1) |
 | `perPage` | `number` | ❌ | Item per halaman |
 | `keyword` | `string` | ❌ | Kata kunci pencarian |
-| `newsCategoryId` | `string` | ❌ | Filter berdasarkan ID kategori berita |
+| `newsCategoryId` | `string` | ❌ | `id` dari daftar kategori berita, misalnya `'Statistik Lain'` |
 | `month` | `number` | ❌ | Filter bulan (1-12) |
 | `year` | `number` | ❌ | Filter tahun |
 | `cancelToken` | `CancelToken` | ❌ | Token untuk membatalkan request |
 
 ## View News
+
+::: info Sejak 2.7.0
+Method ini mengembalikan `NotFoundFailure` jika ID tidak ditemukan. Versi sebelumnya mengembalikan data kosong.
+:::
 
 ```typescript
 const { fetchNewsDetail } = useNews()
@@ -62,9 +66,8 @@ class News {
   id: string;
   title: string;
   content: string;
-  category: string | null;
-  categoryId: string | null;
+  releaseDate: string;
+  categoryId: number;
   picture: string | null;
-  releaseDate: Date | null;
 }
 ```

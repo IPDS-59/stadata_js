@@ -34,12 +34,31 @@ result.match(
 | `keyword` | `string` | ❌ | Kata kunci pencarian |
 | `cancelToken` | `CancelToken` | ❌ | Token untuk membatalkan request |
 
+## View Infographic
+
+::: info Sejak 2.7.0
+Method ini mengembalikan `NotFoundFailure` jika ID tidak ditemukan. Versi sebelumnya mengembalikan data kosong.
+:::
+
+Detail infografis tersedia lewat class `StadataJS`:
+
+```typescript
+import { StadataJS } from 'stadata-js'
+
+StadataJS.init({ apiKey: 'your-api-key' })
+
+const result = await StadataJS.instance.view.infographic({ id: 1313, domain: '0000' })
+```
+
 ## Tipe Data
 
 ```typescript
 class Infographic {
   id: string;
   title: string;
-  image: string;   // URL gambar
+  image: string;
+  category: number;
+  downloadUrl: string;
+  description: string | null;
 }
 ```

@@ -30,6 +30,10 @@ const result = await fetchStrategicIndicatorList({
 
 ## View Strategic Indicator
 
+::: warning Detail is not available
+The BPS server has no detail endpoint for this data, so `view.strategicIndicator` does not return a correct record. Use the list method and find the ID you need.
+:::
+
 ```typescript
 const { fetchStrategicIndicatorDetail } = useStrategicIndicators()
 
