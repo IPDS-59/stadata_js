@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.6.0] - 2026-12-26
+
+### 📚 Documentation
+
+- add logo and favicon ([2d82643])
+
+### 👷 Continuous Integration
+
+- run workflows on Node 26 ([50b7e9d])
+- **deps**: bump marocchino/sticky-pull-request-comment from 3 to 4 ([97968be])
+
+### 🔧 Chores
+
+- **deps-dev**: upgrade vitepress to 2.0.0-alpha.21 and clear pnpm audit ([e07b9b4])
+- **deps-dev**: override glob, minimatch and vite to patched versions ([e3ef79e])
+- **deps-dev**: apply npm audit fix ([04fcd17])
+- **deps-dev**: bump tsup to 9.0.0 and build on Node 24 ([b37a59b])
+- **deps-dev**: bump prettier from 3.10.1 to 3.10.3 ([077fc20])
+- **deps-dev**: bump eslint from 10.14.0 to 10.17.0 ([794149d])
+- **deps-dev**: bump @typescript-eslint/parser from 8.73.0 to 8.76.0 ([d489813])
+- **deps-dev**: bump @types/node from 26.6.6 to 26.6.12 ([970022f])
+- **deps-dev**: bump @rollup/plugin-terser from 1.0.2 to 1.1.0 ([9ad3df0])
+- **deps-dev**: bump eslint-config-prettier from 10.1.8 to 10.2.0 ([448e782])
+- **deps-dev**: bump rollup-plugin-visualizer from 7.1.2 to 7.3.0 ([b4b1a9b])
+- bump version to 2.6.0 for next development cycle ([c9fc509])
+- **deps-dev**: bump tsup from 8.5.1 to 9.0.0 ([f6025f7])
+
+
 ## [2.5.0] - 2026-11-20
 
 ### 🔧 Chores
