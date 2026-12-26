@@ -31,6 +31,10 @@ const result = await fetchPeriodList({
 `variableId` diperlukan saat menggunakan hasil period untuk query `useDynamicTables()`.
 :::
 
+::: warning Detail tidak tersedia
+Server BPS tidak menyediakan endpoint detail untuk data ini, sehingga `view.period` tidak mengembalikan data yang benar. Gunakan method list lalu cari ID yang dibutuhkan.
+:::
+
 ## Tipe Data
 
 ```typescript
