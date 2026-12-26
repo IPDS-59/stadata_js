@@ -24,6 +24,10 @@ import { useStrategicIndicators } from './composables/useStrategicIndicators';
 import { useStatisticClassifications } from './composables/useStatisticClassifications';
 import { useCensus } from './composables/useCensus';
 import { useTrade } from './composables/useTrade';
+import { useCsaTables } from './composables/useCsaTables';
+import { useSdgs } from './composables/useSdgs';
+import { useSimdasi } from './composables/useSimdasi';
+import { useSdgAccess } from './composables/useSdgAccess';
 
 /**
  * Configuration for createStadataClient
@@ -83,6 +87,10 @@ export interface StadataClientInstance extends StadataClient {
   useStatisticClassifications: () => ReturnType<typeof useStatisticClassifications>;
   useCensus: () => ReturnType<typeof useCensus>;
   useTrade: () => ReturnType<typeof useTrade>;
+  useCsaTables: () => ReturnType<typeof useCsaTables>;
+  useSdgs: () => ReturnType<typeof useSdgs>;
+  useSimdasi: () => ReturnType<typeof useSimdasi>;
+  useSdgAccess: () => ReturnType<typeof useSdgAccess>;
 }
 
 /**
@@ -140,5 +148,9 @@ export function createStadataClient(config: StadataClientConfig): StadataClientI
     useStatisticClassifications: () => useStatisticClassifications(client),
     useCensus: () => useCensus(client),
     useTrade: () => useTrade(client),
+    useCsaTables: () => useCsaTables(client),
+    useSdgs: () => useSdgs(client),
+    useSimdasi: () => useSimdasi(client),
+    useSdgAccess: () => useSdgAccess(client),
   };
 }

@@ -463,3 +463,95 @@ export type ResponseData<T> = {
     count: number;
   };
 };
+
+/** Parameters for the CSA subject category list */
+export interface CsaListParams {
+  domain: string;
+  cancelToken?: CancelToken;
+}
+
+export interface CsaSubjectListParams extends CsaListParams {
+  subjectCategoryId?: number;
+  page?: number;
+}
+
+export interface CsaTableListParams extends CsaListParams {
+  subjectId?: number;
+  page?: number;
+  perPage?: number;
+}
+
+export interface SddsListParams {
+  page?: number;
+  cancelToken?: CancelToken;
+}
+
+export interface SdgListParams extends SddsListParams {
+  /** SDG goal number, 1 to 17 */
+  goal?: number;
+}
+
+export interface TradeReferenceParams {
+  page?: number;
+  limit?: number;
+  cancelToken?: CancelToken;
+}
+
+export interface HsCodeListParams extends TradeReferenceParams {
+  /** HS code type: 2, 4 or full code, as in the BPS documentation */
+  type?: number;
+  keyword?: string;
+}
+
+export interface SimdasiParams {
+  cancelToken?: CancelToken;
+}
+
+export interface SimdasiParentParams extends SimdasiParams {
+  /** MFD code of the province or regency */
+  parent: string;
+}
+
+export interface SimdasiRegionParams extends SimdasiParams {
+  /** 7-digit MFD code */
+  regionCode: string;
+}
+
+export interface SimdasiTableListParams extends SimdasiRegionParams {
+  /** `mmsId` of a subject from `fetchSimdasiSubjectList` */
+  mmsId?: number;
+}
+
+export interface SimdasiMasterTableParams extends SimdasiParams {
+  tableId: string;
+}
+
+export interface SimdasiTableParams extends SimdasiRegionParams {
+  tableId: string;
+  year: number;
+}
+
+export interface SdgAccessParams {
+  cancelToken?: CancelToken;
+}
+
+export interface SdgIdParams extends SdgAccessParams {
+  id: number | string;
+}
+
+export interface SdgGoalListParams extends SdgAccessParams {
+  name?: string;
+}
+
+export interface SdgIndicatorListParams extends SdgAccessParams {
+  name?: string;
+  number?: string;
+  goalNumber?: number;
+}
+
+export interface SdgDatasetListParams extends SdgAccessParams {
+  page?: number;
+  perPage?: number;
+  name?: string;
+  goalNumber?: number;
+}

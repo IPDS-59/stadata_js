@@ -111,3 +111,50 @@ export {
 } from './features/census';
 export { DynamicTable, DynamicTableHtmlGenerator } from './features/dynamic-table';
 export { Trade } from './features/trade';
+
+export type { TradeYear, Port, Country, HsCode } from './features/trade-reference';
+export type {
+  CsaSubjectCategory,
+  CsaSubject,
+  CsaTable,
+  CsaTableDetail,
+} from './features/csa-table';
+export type { SdgIndicator, SddsIndicator } from './features/sdg';
+export type {
+  CsaListParams,
+  CsaSubjectListParams,
+  CsaTableListParams,
+  SdgListParams,
+  SddsListParams,
+  TradeReferenceParams,
+  HsCodeListParams,
+} from './types';
+export type {
+  SimdasiRegion,
+  SimdasiSubject,
+  SimdasiTable,
+  SimdasiMasterTableDetail,
+  SimdasiTableDetail,
+} from './features/simdasi';
+export type {
+  SimdasiParams,
+  SimdasiParentParams,
+  SimdasiRegionParams,
+  SimdasiTableListParams,
+  SimdasiMasterTableParams,
+  SimdasiTableParams,
+} from './types';
+export type {
+  SdgGoal,
+  SdgAccessIndicator,
+  SdgDataset,
+  SdgDatasetValue,
+  SdgDatasetCatalogue,
+} from './features/sdg-access';
+export type {
+  SdgAccessParams,
+  SdgIdParams,
+  SdgGoalListParams,
+  SdgIndicatorListParams,
+  SdgDatasetListParams,
+} from './types';

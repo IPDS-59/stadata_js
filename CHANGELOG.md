@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.1.0] - 2026-12-26
+
+### ✨ Features
+
+- add the SDGs access API ([f292bfc])
+- add SIMDASI yearbook table endpoints ([775102d])
+- add trade reference lists, CSA tables, SDGs and SDDS ([10925cb])
+
+### 📚 Documentation
+
+- list parameters and data types for the new pages ([4e6eb0a])
+
+### ✅ Tests
+
+- add a project harness and write down the definition of done ([26d1c98])
+- cover all new endpoints and include their code in coverage ([5c4739c])
+
+### 👷 Continuous Integration
+
+- report feature sizes from the PR build, not the base checkout ([7176924])
+
+### 🔧 Chores
+
+- bump version to 3.1.0 for next development cycle ([76d426d])
+
+
 ## [3.0.0] - 2026-12-26
 
 ### ⚠️ BREAKING CHANGES

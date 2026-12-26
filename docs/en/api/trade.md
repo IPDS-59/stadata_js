@@ -59,3 +59,48 @@ const result = await fetchTradeData({
   year: '2023',
 })
 ```
+
+## Reference Lists
+
+```typescript
+const { fetchTradeYearList, fetchPortList, fetchCountryList, fetchHsCodeList } = useTrade()
+
+await fetchTradeYearList()
+await fetchPortList({ page: 1, limit: 20 })
+await fetchCountryList({ page: 1, limit: 20 })
+await fetchHsCodeList({ type: 4, keyword: 'coffee' })
+```
+
+| Parameter | Type | Description |
+|---|---|---|
+| `page` | `number` | Page |
+| `limit` | `number` | Items per page |
+| `type` | `number` | HS code type (`fetchHsCodeList` only) |
+| `keyword` | `string` | Keyword (`fetchHsCodeList` only) |
+
+## Reference List Types
+
+```typescript
+interface TradeYear {
+  year: number;
+  description: string;
+}
+
+interface Port {
+  id: string;
+  name: string;
+  provinceId: string;
+  province: string;
+}
+
+interface Country {
+  id: string;
+  name: string;
+}
+
+interface HsCode {
+  id: string;
+  label: string;
+  edition: string;
+}
+```

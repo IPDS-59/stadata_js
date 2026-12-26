@@ -120,7 +120,11 @@ Versi 3 memiliki perubahan yang tidak kompatibel:
 | `useStrategicIndicators()` | `fetchStrategicIndicatorList` |
 | `useStatisticClassifications()` | `fetchStatisticClassificationList`, `fetchStatisticClassificationDetail` |
 | `useCensus()` | `fetchCensusList` |
-| `useTrade()` | `fetchTradeData` |
+| `useTrade()` | `fetchTradeData`, `fetchTradeYearList`, `fetchPortList`, `fetchCountryList`, `fetchHsCodeList` |
+| `useCsaTables()` | `fetchCsaSubjectCategoryList`, `fetchCsaSubjectList`, `fetchCsaTableList`, `fetchCsaTableDetail` |
+| `useSdgs()` | `fetchSdgList`, `fetchSddsList` |
+| `useSdgAccess()` | `fetchSdgAccessDetail`, `fetchSdgGoalList`, `fetchSdgGoalDetail`, `fetchSdgIndicatorList`, `fetchSdgIndicatorDetail`, `fetchSdgDatasetList`, `fetchSdgDatasetDetail`, `fetchSdgDatasetDataList`, `fetchSdgDatasetCatalogueDetail` |
+| `useSimdasi()` | `fetchSimdasiProvinceList`, `fetchSimdasiRegencyList`, `fetchSimdasiDistrictList`, `fetchSimdasiSubjectList`, `fetchSimdasiTableList`, `fetchSimdasiTableDetail`, `fetchSimdasiMasterTableList`, `fetchSimdasiMasterTableDetail` |
 
 ## Langkah Selanjutnya
 
