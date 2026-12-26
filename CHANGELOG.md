@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.2.0] - 2026-12-26
+
+### 🐛 Bug Fixes
+
+- parse list rows once and surface errors sent as HTTP 200 ([095f3e1])
+- use documented classification paths and raise coverage thresholds ([b0147c4])
+
+### 🔧 Chores
+
+- bump version to 3.2.0 for next development cycle ([e638c9a])
+
+
 ## [3.1.0] - 2026-12-26
 
 ### ✨ Features
