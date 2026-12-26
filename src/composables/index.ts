@@ -21,3 +21,4 @@ export * from './useTrade';
 export * from './useCsaTables';
 export * from './useSdgs';
 export * from './useSimdasi';
+export * from './useSdgAccess';

@@ -530,3 +530,28 @@ export interface SimdasiTableParams extends SimdasiRegionParams {
   tableId: string;
   year: number;
 }
+
+export interface SdgAccessParams {
+  cancelToken?: CancelToken;
+}
+
+export interface SdgIdParams extends SdgAccessParams {
+  id: number | string;
+}
+
+export interface SdgGoalListParams extends SdgAccessParams {
+  name?: string;
+}
+
+export interface SdgIndicatorListParams extends SdgAccessParams {
+  name?: string;
+  number?: string;
+  goalNumber?: number;
+}
+
+export interface SdgDatasetListParams extends SdgAccessParams {
+  page?: number;
+  perPage?: number;
+  name?: string;
+  goalNumber?: number;
+}

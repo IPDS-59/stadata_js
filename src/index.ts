@@ -144,3 +144,17 @@ export type {
   SimdasiMasterTableParams,
   SimdasiTableParams,
 } from './types';
+export type {
+  SdgGoal,
+  SdgAccessIndicator,
+  SdgDataset,
+  SdgDatasetValue,
+  SdgDatasetCatalogue,
+} from './features/sdg-access';
+export type {
+  SdgAccessParams,
+  SdgIdParams,
+  SdgGoalListParams,
+  SdgIndicatorListParams,
+  SdgDatasetListParams,
+} from './types';
