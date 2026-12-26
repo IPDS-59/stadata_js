@@ -1,3 +1,4 @@
+import { parseDetail } from '../../../../core/utils';
 import { Result } from 'neverthrow';
 import { ApiFailure, ParseFailure } from '../../../../core/failures';
 import { StaticTable } from '../../domain/entities';
@@ -62,21 +63,8 @@ export class StaticTableRepositoryImpl implements StaticTableRepository {
   async getById(params: ViewParams): Promise<Result<StaticTable, ApiFailure>> {
     const result = await this.remoteDataSource.getById(params);
 
-    return result.map((response) => {
-      try {
-        if (response.data.length === 0) {
-          throw new ParseFailure('Static table not found');
-        }
-        const staticTableData = response.data[0];
-        if (!staticTableData) {
-          throw new ParseFailure('Static table data is empty');
-        }
-        return StaticTable.fromJson(staticTableData);
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse static table data: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
+    return result.andThen((response) =>
+      parseDetail(response, (json) => StaticTable.fromJson(json))
+    );
   }
 }

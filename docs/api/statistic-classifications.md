@@ -4,6 +4,10 @@ Klasifikasi statistik BPS — KBLI (Klasifikasi Baku Lapangan Usaha Indonesia) d
 
 ## List Statistic Classifications
 
+::: warning Sedang tidak berfungsi
+Saat diuji pada 26 Desember 2026, daftar dan detail klasifikasi tidak mengembalikan data. Endpoint daftar resmi BPS menjawab "This service is currently unavailable".
+:::
+
 ```typescript
 import { useStatisticClassifications, DataLanguage, ClassificationType } from 'stadata-js'
 

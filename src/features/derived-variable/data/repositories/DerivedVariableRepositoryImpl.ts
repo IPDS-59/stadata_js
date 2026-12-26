@@ -1,7 +1,7 @@
 import { Result } from 'neverthrow';
 import { ApiFailure, ParseFailure } from '../../../../core/failures';
 import { ListResult } from '../../../../shared/domain/entities';
-import { DerivedVariableListParams, ViewParams } from '../../../../types';
+import { DerivedVariableListParams } from '../../../../types';
 import { DerivedVariable } from '../../domain/entities';
 import { DerivedVariableRepository } from '../../domain/repositories';
 import { DerivedVariableRemoteDataSource } from '../datasources';
@@ -54,27 +54,6 @@ export class DerivedVariableRepositoryImpl implements DerivedVariableRepository 
       } catch (error) {
         throw new ParseFailure(
           `Failed to parse derived variable: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
-  }
-
-  async getById(params: ViewParams): Promise<Result<DerivedVariable, ApiFailure>> {
-    const result = await this.remoteDataSource.getById(params);
-
-    return result.map((response) => {
-      try {
-        if (response.data.length === 0) {
-          throw new ParseFailure('Derived variable not found');
-        }
-        const derivedVariableData = response.data[0];
-        if (!derivedVariableData) {
-          throw new ParseFailure('Derived variable data is empty');
-        }
-        return DerivedVariable.fromJson(derivedVariableData);
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse derived variable data: ${error instanceof Error ? error.message : 'Unknown error'}`
         );
       }
     });

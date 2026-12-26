@@ -86,6 +86,17 @@ const otherClient = createStadataClient({ apiKey: 'other-key' })
 const { fetchPublicationList } = usePublications(otherClient) // explicit
 ```
 
+## Migrasi ke v3
+
+Versi 3 memiliki perubahan yang tidak kompatibel:
+
+- Method detail hanya ada untuk data yang punya endpoint detail di server BPS: publikasi, berita resmi statistik, berita, tabel statis, infografis, dan klasifikasi.
+- Method composable yang dihapus: `fetchSubjectDetail`, `fetchUnitDetail`, `fetchVariableDetail`, `fetchStrategicIndicatorDetail`. Gunakan method list lalu cari ID yang dibutuhkan.
+- Method view `StadataJS` yang dihapus: `subject`, `subjectCategory`, `variable`, `verticalVariable`, `unit`, `period`, `derivedPeriod`, `derivedVariable`, `strategicIndicator`, `newsCategory`, `census`.
+- `fetchNewList` dan `fetchNewDetail` menjadi `fetchNewsList` dan `fetchNewsDetail`.
+- Request detail untuk ID yang tidak ada mengembalikan `NotFoundFailure`.
+- Class `StadataJS` sudah deprecated dan akan dihapus di v4. Gunakan `initStadata()` dan composable.
+
 ## Composables yang Tersedia
 
 | Composable | Fungsi |
@@ -98,15 +109,15 @@ const { fetchPublicationList } = usePublications(otherClient) // explicit
 | `useInfographics()` | `fetchInfographicList` |
 | `useNews()` | `fetchNewsList`, `fetchNewsDetail` |
 | `useNewsCategories()` | `fetchNewsCategoryList` |
-| `useVariables()` | `fetchVariableList`, `fetchVariableDetail` |
+| `useVariables()` | `fetchVariableList` |
 | `useVerticalVariables()` | `fetchVerticalVariableList` |
 | `useDerivedVariables()` | `fetchDerivedVariableList` |
-| `useSubjects()` | `fetchSubjectList`, `fetchSubjectDetail` |
+| `useSubjects()` | `fetchSubjectList` |
 | `useSubjectCategories()` | `fetchSubjectCategoryList` |
-| `useUnits()` | `fetchUnitList`, `fetchUnitDetail` |
+| `useUnits()` | `fetchUnitList` |
 | `usePeriods()` | `fetchPeriodList` |
 | `useDerivedPeriods()` | `fetchDerivedPeriodList` |
-| `useStrategicIndicators()` | `fetchStrategicIndicatorList`, `fetchStrategicIndicatorDetail` |
+| `useStrategicIndicators()` | `fetchStrategicIndicatorList` |
 | `useStatisticClassifications()` | `fetchStatisticClassificationList`, `fetchStatisticClassificationDetail` |
 | `useCensus()` | `fetchCensusList` |
 | `useTrade()` | `fetchTradeData` |

@@ -1,7 +1,7 @@
 import { Result } from 'neverthrow';
 import { ApiFailure, ParseFailure } from '../../../../core/failures';
 import { ListResult } from '../../../../shared/domain/entities';
-import { SubjectListParams, ViewParams } from '../../../../types';
+import { SubjectListParams } from '../../../../types';
 import { Subject } from '../../domain/entities';
 import { SubjectRepository } from '../../domain/repositories';
 import { SubjectRemoteDataSource } from '../datasources';
@@ -52,27 +52,6 @@ export class SubjectRepositoryImpl implements SubjectRepository {
       } catch (error) {
         throw new ParseFailure(
           `Failed to parse subject: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
-  }
-
-  async getById(params: ViewParams): Promise<Result<Subject, ApiFailure>> {
-    const result = await this.remoteDataSource.getById(params);
-
-    return result.map((response) => {
-      try {
-        if (response.data.length === 0) {
-          throw new ParseFailure('Subject not found');
-        }
-        const subjectData = response.data[0];
-        if (!subjectData) {
-          throw new ParseFailure('Subject data is empty');
-        }
-        return Subject.fromJson(subjectData);
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse subject data: ${error instanceof Error ? error.message : 'Unknown error'}`
         );
       }
     });

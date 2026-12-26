@@ -1,7 +1,7 @@
 import { Result } from 'neverthrow';
 import { ApiFailure, ParseFailure } from '../../../../core/failures';
 import { ListResult } from '../../../../shared/domain/entities';
-import { PeriodListParams, ViewParams } from '../../../../types';
+import { PeriodListParams } from '../../../../types';
 import { Period } from '../../domain/entities';
 import { PeriodRepository } from '../../domain/repositories';
 import { PeriodRemoteDataSource } from '../datasources';
@@ -52,27 +52,6 @@ export class PeriodRepositoryImpl implements PeriodRepository {
       } catch (error) {
         throw new ParseFailure(
           `Failed to parse period: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
-  }
-
-  async getById(params: ViewParams): Promise<Result<Period, ApiFailure>> {
-    const result = await this.remoteDataSource.getById(params);
-
-    return result.map((response) => {
-      try {
-        if (response.data.length === 0) {
-          throw new ParseFailure('Period not found');
-        }
-        const periodData = response.data[0];
-        if (!periodData) {
-          throw new ParseFailure('Period data is empty');
-        }
-        return Period.fromJson(periodData);
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse period data: ${error instanceof Error ? error.message : 'Unknown error'}`
         );
       }
     });

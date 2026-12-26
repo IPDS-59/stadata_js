@@ -4,7 +4,7 @@ import { StrategicIndicatorRemoteDataSource } from '../features/strategic-indica
 import { StrategicIndicatorRepositoryImpl } from '../features/strategic-indicator/data/repositories';
 import { StrategicIndicator } from '../features/strategic-indicator/domain/entities';
 import { ListResult } from '../shared/domain/entities';
-import { StrategicIndicatorListParams, ViewParams } from '../types';
+import { StrategicIndicatorListParams } from '../types';
 import { Result } from 'neverthrow';
 import { ApiFailure } from '../core/failures';
 
@@ -12,9 +12,6 @@ export interface UseStrategicIndicators {
   fetchStrategicIndicatorList: (
     params: StrategicIndicatorListParams
   ) => Promise<Result<ListResult<StrategicIndicator>, ApiFailure>>;
-  fetchStrategicIndicatorDetail: (
-    params: ViewParams
-  ) => Promise<Result<StrategicIndicator, ApiFailure>>;
 }
 
 export function useStrategicIndicators(client?: StadataClient): UseStrategicIndicators {
@@ -26,8 +23,5 @@ export function useStrategicIndicators(client?: StadataClient): UseStrategicIndi
     fetchStrategicIndicatorList: (
       params: StrategicIndicatorListParams
     ): Promise<Result<ListResult<StrategicIndicator>, ApiFailure>> => repository.getAll(params),
-    fetchStrategicIndicatorDetail: (
-      params: ViewParams
-    ): Promise<Result<StrategicIndicator, ApiFailure>> => repository.getById(params),
   };
 }

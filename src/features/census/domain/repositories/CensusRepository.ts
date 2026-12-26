@@ -1,7 +1,7 @@
 import { Result } from 'neverthrow';
 import { ApiFailure } from '../../../../core/failures';
 import { ListResult } from '../../../../shared';
-import { CensusListParams, ViewParams } from '../../../../types';
+import { CensusListParams } from '../../../../types';
 import { CensusEvent, CensusTopic, CensusArea, CensusDataset, CensusData } from '../entities';
 
 /**
@@ -21,11 +21,4 @@ export interface CensusRepository {
       ApiFailure
     >
   >;
-
-  /**
-   * Gets a census event by ID
-   * @param params - View parameters
-   * @returns Result containing census event or failure
-   */
-  getById(params: ViewParams): Promise<Result<CensusEvent, ApiFailure>>;
 }

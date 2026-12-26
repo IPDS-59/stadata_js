@@ -40,12 +40,12 @@ npm install stadata-js
 ## Quick Example
 
 ```typescript
-import { StadataJS, DataLanguage } from 'stadata-js';
+import { initStadata, useDomains, DataLanguage } from 'stadata-js';
 
-await StadataJS.init({ apiKey: 'your-api-key' });
-const stadata = StadataJS.instance;
+initStadata({ apiKey: 'your-api-key' });
+const { fetchDomainList } = useDomains();
 
-const result = await stadata.list.domains({ lang: DataLanguage.EN });
+const result = await fetchDomainList({ lang: DataLanguage.EN });
 
 result.match(
   ({ data }) => data.forEach(d => console.log(d.id, d.name)),

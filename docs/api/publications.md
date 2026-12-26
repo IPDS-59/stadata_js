@@ -43,6 +43,10 @@ result.match(
 
 ## View Publication
 
+::: info Sejak 2.7.0
+Method ini mengembalikan `NotFoundFailure` jika ID tidak ditemukan. Versi sebelumnya mengembalikan data kosong.
+:::
+
 ```typescript
 const { fetchPublicationDetail } = usePublications()
 

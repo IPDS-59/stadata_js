@@ -2,7 +2,7 @@ import { Result } from 'neverthrow';
 import { NetworkClient } from '../../../../core/network';
 import { ApiFailure } from '../../../../core/failures';
 import { ApiEndpoint } from '../../../../core/constants';
-import { VariableListParams, ViewParams, ResponseData } from '../../../../types';
+import { VariableListParams, ResponseData } from '../../../../types';
 
 /**
  * Remote data source for variable operations
@@ -49,28 +49,6 @@ export class VariableRemoteDataSource {
 
     return this.client.get<ResponseData<Record<string, unknown>>>(url, {
       cancelToken: params?.cancelToken,
-    });
-  }
-
-  /**
-   * Gets a variable by ID from the API
-   */
-  async getById(
-    params: ViewParams
-  ): Promise<Result<ResponseData<Record<string, unknown>>, ApiFailure>> {
-    const queryParams: Record<string, string> = {
-      domain: params.domain,
-    };
-
-    if (params.lang) {
-      queryParams['lang'] = params.lang;
-    }
-
-    const queryString = new URLSearchParams(queryParams).toString();
-    const url = `${ApiEndpoint.VARIABLE_VIEW}/${params.id}${queryString ? `?${queryString}` : ''}`;
-
-    return this.client.get<ResponseData<Record<string, unknown>>>(url, {
-      cancelToken: params.cancelToken,
     });
   }
 }

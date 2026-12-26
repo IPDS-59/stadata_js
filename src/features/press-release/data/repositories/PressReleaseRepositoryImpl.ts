@@ -1,3 +1,4 @@
+import { parseDetail } from '../../../../core/utils';
 import { Result } from 'neverthrow';
 import { ApiFailure, ParseFailure } from '../../../../core/failures';
 import { PressRelease } from '../../domain/entities';
@@ -62,21 +63,8 @@ export class PressReleaseRepositoryImpl implements PressReleaseRepository {
   async getById(params: ViewParams): Promise<Result<PressRelease, ApiFailure>> {
     const result = await this.remoteDataSource.getById(params);
 
-    return result.map((response) => {
-      try {
-        if (response.data.length === 0) {
-          throw new ParseFailure('Press release not found');
-        }
-        const pressReleaseData = response.data[0];
-        if (!pressReleaseData) {
-          throw new ParseFailure('Press release data is empty');
-        }
-        return PressRelease.fromJson(pressReleaseData);
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse press release data: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
+    return result.andThen((response) =>
+      parseDetail(response, (json) => PressRelease.fromJson(json))
+    );
   }
 }

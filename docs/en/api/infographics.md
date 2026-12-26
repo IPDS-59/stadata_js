@@ -29,12 +29,32 @@ const result = await fetchInfographicList({
 | `keyword` | `string` | ❌ | Search keyword |
 | `cancelToken` | `CancelToken` | ❌ | Request cancellation token |
 
+## View Infographic
+
+::: info Since 2.7.0
+This method returns `NotFoundFailure` when the ID does not exist. Earlier versions returned an empty record.
+:::
+
+```typescript
+const { fetchInfographicDetail } = useInfographics()
+
+const result = await fetchInfographicDetail({ id: 1313, domain: '0000' })
+
+result.match(
+  (infographic) => console.log(infographic.title, infographic.image),
+  (err) => console.error(err.message)
+)
+```
+
 ## Data Type
 
 ```typescript
 class Infographic {
   id: string;
   title: string;
-  image: string;   // Image URL
+  image: string;
+  category: number;
+  downloadUrl: string;
+  description: string | null;
 }
 ```

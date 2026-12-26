@@ -9,8 +9,8 @@ import { Result } from 'neverthrow';
 import { ApiFailure } from '../core/failures';
 
 export interface UseNews {
-  fetchNewList: (params: NewsListParams) => Promise<Result<ListResult<News>, ApiFailure>>;
-  fetchNewDetail: (params: ViewParams) => Promise<Result<News, ApiFailure>>;
+  fetchNewsList: (params: NewsListParams) => Promise<Result<ListResult<News>, ApiFailure>>;
+  fetchNewsDetail: (params: ViewParams) => Promise<Result<News, ApiFailure>>;
 }
 
 export function useNews(client?: StadataClient): UseNews {
@@ -18,10 +18,11 @@ export function useNews(client?: StadataClient): UseNews {
   const dataSource = new NewsRemoteDataSource(_client.networkClient);
   const repository = new NewsRepositoryImpl(dataSource);
 
+  const fetchNewsList: UseNews['fetchNewsList'] = (params) => repository.getAll(params);
+  const fetchNewsDetail: UseNews['fetchNewsDetail'] = (params) => repository.getById(params);
+
   return {
-    fetchNewList: (params: NewsListParams): Promise<Result<ListResult<News>, ApiFailure>> =>
-      repository.getAll(params),
-    fetchNewDetail: (params: ViewParams): Promise<Result<News, ApiFailure>> =>
-      repository.getById(params),
+    fetchNewsList,
+    fetchNewsDetail,
   };
 }

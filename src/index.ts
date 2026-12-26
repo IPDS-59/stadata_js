@@ -32,9 +32,9 @@ export { initStadata, getGlobalClient, resetGlobalClient } from './global';
 export * from './composables';
 
 // ============================================================
-// Legacy v1 API — @deprecated, will be removed in v3
+// Legacy v1 API — @deprecated, will be removed in v4
 // ============================================================
-/** @deprecated Use createStadataClient() instead */
+/** @deprecated Use createStadataClient() and the useXxx composables */
 export { StadataJS } from './StadataJS';
 export type { StadataJSConfig } from './StadataJS';
 

@@ -26,26 +26,6 @@ const result = await fetchUnitList({
 | `variableId` | `number` | ❌ | Filter by variable ID |
 | `cancelToken` | `CancelToken` | ❌ | Request cancellation token |
 
-## View Unit
-
-```typescript
-const { fetchUnitDetail } = useUnits()
-
-const result = await fetchUnitDetail({
-  id: 1,
-  domain: '7200',
-  lang: DataLanguage.EN,
-})
-```
-
-### Parameters
-
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `id` | `string \| number` | ✅ | Unit ID |
-| `domain` | `string` | ✅ | BPS domain code |
-| `lang` | `DataLanguage` | ❌ | Response language |
-
 ## Data Type
 
 ```typescript

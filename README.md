@@ -83,15 +83,15 @@ Full documentation: **[ipds-59.github.io/stadata_js](https://ipds-59.github.io/s
 | `useInfographics()` | `fetchInfographicList` |
 | `useNews()` | `fetchNewsList`, `fetchNewsDetail` |
 | `useNewsCategories()` | `fetchNewsCategoryList` |
-| `useVariables()` | `fetchVariableList`, `fetchVariableDetail` |
+| `useVariables()` | `fetchVariableList` |
 | `useVerticalVariables()` | `fetchVerticalVariableList` |
 | `useDerivedVariables()` | `fetchDerivedVariableList` |
-| `useSubjects()` | `fetchSubjectList`, `fetchSubjectDetail` |
+| `useSubjects()` | `fetchSubjectList` |
 | `useSubjectCategories()` | `fetchSubjectCategoryList` |
-| `useUnits()` | `fetchUnitList`, `fetchUnitDetail` |
+| `useUnits()` | `fetchUnitList` |
 | `usePeriods()` | `fetchPeriodList` |
 | `useDerivedPeriods()` | `fetchDerivedPeriodList` |
-| `useStrategicIndicators()` | `fetchStrategicIndicatorList`, `fetchStrategicIndicatorDetail` |
+| `useStrategicIndicators()` | `fetchStrategicIndicatorList` |
 | `useStatisticClassifications()` | `fetchStatisticClassificationList`, `fetchStatisticClassificationDetail` |
 | `useCensus()` | `fetchCensusList` |
 | `useTrade()` | `fetchTradeData` |
@@ -130,59 +130,34 @@ const stadata = createStadataClient({
 })
 ```
 
-## Migration from v1
+## Migration to v3
 
-Version 2 introduces a **breaking change** from the class-based API to the composable API.
+Version 3 has these breaking changes:
 
-### v1 (deprecated)
+- Detail methods exist only where the BPS server has a detail endpoint: publications, press releases, news, static tables, infographics and statistic classifications.
+- Removed composable methods: `fetchSubjectDetail`, `fetchUnitDetail`, `fetchVariableDetail`, `fetchStrategicIndicatorDetail`. Use the list method and find the ID you need.
+- Removed `StadataJS` view methods: `subject`, `subjectCategory`, `variable`, `verticalVariable`, `unit`, `period`, `derivedPeriod`, `derivedVariable`, `strategicIndicator`, `newsCategory`, `census`.
+- `fetchNewList` and `fetchNewDetail` are now `fetchNewsList` and `fetchNewsDetail`.
+- A detail request for a missing ID returns `NotFoundFailure`.
+- The `StadataJS` class is deprecated and will be removed in v4.
+
+### From the `StadataJS` class (deprecated)
 
 ```typescript
 await StadataJS.init({ apiKey: 'key' })
-const stadata = StadataJS.instance
-
-const publications = await stadata.list.publications({
-  domain: '7200',
-  lang: DataLanguage.ID,
-})
+const publications = await StadataJS.instance.list.publications({ domain: '7200' })
 ```
 
-### v2 (recommended)
+### To composables
 
 ```typescript
-import { initStadata, usePublications, DataLanguage } from 'stadata-js'
+import { initStadata, usePublications } from 'stadata-js'
 
-// initialize once at app entry point
 initStadata({ apiKey: 'key' })
 
-// use composables anywhere in your app
-const { fetchPublicationList, fetchPublicationDetail } = usePublications()
-
-const publications = await fetchPublicationList({
-  domain: '7200',
-  lang: DataLanguage.ID,
-})
+const { fetchPublicationList } = usePublications()
+const publications = await fetchPublicationList({ domain: '7200' })
 ```
-
-### What changed
-
-- `StadataJS.init()` → `initStadata()`
-- `StadataJS.instance.list.publications()` → `usePublications().fetchPublicationList()`
-- `StadataJS.instance.view.publication()` → `usePublications().fetchPublicationDetail()`
-- list/view methods are now grouped by composable (`useDomains`, `useNews`, `useDynamicTables`, etc.)
-- global initialization is the default pattern, so you no longer need to carry a singleton instance around your app
-
-### Advanced migration path
-
-If you need multiple clients (for example different API keys), you can still use an explicit client:
-
-```typescript
-import { createStadataClient, usePublications } from 'stadata-js'
-
-const client = createStadataClient({ apiKey: 'other-key' })
-const { fetchPublicationList } = usePublications(client)
-```
-
-> `StadataJS` class is kept as `@deprecated` in v2 for transition purposes and will be removed in v3.
 
 ## Advanced: Multiple Clients
 

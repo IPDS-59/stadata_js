@@ -35,6 +35,10 @@ const result = await fetchPublicationList({
 
 ## View Publication
 
+::: info Since 2.7.0
+This method returns `NotFoundFailure` when the ID does not exist. Earlier versions returned an empty record.
+:::
+
 ```typescript
 const { fetchPublicationDetail } = usePublications()
 

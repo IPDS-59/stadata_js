@@ -1,7 +1,7 @@
 import { Result } from 'neverthrow';
 import { ApiFailure, ParseFailure } from '../../../../core/failures';
 import { ListResult } from '../../../../shared/domain/entities';
-import { VerticalVariableListParams, ViewParams } from '../../../../types';
+import { VerticalVariableListParams } from '../../../../types';
 import { VerticalVariable } from '../../domain/entities';
 import { VerticalVariableRepository } from '../../domain/repositories';
 import { VerticalVariableRemoteDataSource } from '../datasources';
@@ -56,27 +56,6 @@ export class VerticalVariableRepositoryImpl implements VerticalVariableRepositor
       } catch (error) {
         throw new ParseFailure(
           `Failed to parse vertical variable: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
-  }
-
-  async getById(params: ViewParams): Promise<Result<VerticalVariable, ApiFailure>> {
-    const result = await this.remoteDataSource.getById(params);
-
-    return result.map((response) => {
-      try {
-        if (response.data.length === 0) {
-          throw new ParseFailure('Vertical variable not found');
-        }
-        const verticalVariableData = response.data[0];
-        if (!verticalVariableData) {
-          throw new ParseFailure('Vertical variable data is empty');
-        }
-        return VerticalVariable.fromJson(verticalVariableData);
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse vertical variable data: ${error instanceof Error ? error.message : 'Unknown error'}`
         );
       }
     });

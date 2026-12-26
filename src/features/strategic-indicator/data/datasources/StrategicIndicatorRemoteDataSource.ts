@@ -2,7 +2,7 @@ import { Result } from 'neverthrow';
 import { NetworkClient } from '../../../../core/network';
 import { ApiFailure } from '../../../../core/failures';
 import { ApiEndpoint } from '../../../../core/constants';
-import { StrategicIndicatorListParams, ViewParams, ResponseData } from '../../../../types';
+import { StrategicIndicatorListParams, ResponseData } from '../../../../types';
 
 /**
  * Remote data source for strategic indicator operations
@@ -39,28 +39,6 @@ export class StrategicIndicatorRemoteDataSource {
 
     return this.client.get<ResponseData<Record<string, unknown>>>(url, {
       cancelToken: params?.cancelToken,
-    });
-  }
-
-  /**
-   * Gets a strategic indicator by ID from the API
-   */
-  async getById(
-    params: ViewParams
-  ): Promise<Result<ResponseData<Record<string, unknown>>, ApiFailure>> {
-    const queryParams: Record<string, string> = {
-      domain: params.domain,
-    };
-
-    if (params.lang) {
-      queryParams['lang'] = params.lang;
-    }
-
-    const queryString = new URLSearchParams(queryParams).toString();
-    const url = `${ApiEndpoint.STRATEGIC_INDICATOR_LIST}/${params.id}${queryString ? `?${queryString}` : ''}`;
-
-    return this.client.get<ResponseData<Record<string, unknown>>>(url, {
-      cancelToken: params.cancelToken,
     });
   }
 }

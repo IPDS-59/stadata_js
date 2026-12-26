@@ -1,3 +1,4 @@
+import { detailPath } from '../../../../core/utils';
 import { Result } from 'neverthrow';
 import { NetworkClient } from '../../../../core/network';
 import { ApiEndpoint } from '../../../../core/constants';
@@ -52,16 +53,7 @@ export class PublicationRemoteDataSource {
   async getById(
     params: ViewParams
   ): Promise<Result<ResponseData<Record<string, unknown>>, ApiFailure>> {
-    const queryParams: Record<string, string> = {
-      domain: params.domain,
-    };
-
-    if (params.lang) {
-      queryParams['lang'] = params.lang;
-    }
-
-    const queryString = new URLSearchParams(queryParams).toString();
-    const url = `${ApiEndpoint.PUBLICATION_LIST}/${params.id}${queryString ? `?${queryString}` : ''}`;
+    const url = detailPath('publication', params);
 
     return this.client.get<ResponseData<Record<string, unknown>>>(url, {
       cancelToken: params.cancelToken,

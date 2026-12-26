@@ -1,7 +1,7 @@
 import { Result } from 'neverthrow';
 import { ApiFailure, ParseFailure } from '../../../../core/failures';
 import { ListResult } from '../../../../shared/domain/entities';
-import { SubjectCategoryListParams, ViewParams } from '../../../../types';
+import { SubjectCategoryListParams } from '../../../../types';
 import { SubjectCategory } from '../../domain/entities';
 import { SubjectCategoryRepository } from '../../domain/repositories';
 import { SubjectCategoryRemoteDataSource } from '../datasources';
@@ -54,27 +54,6 @@ export class SubjectCategoryRepositoryImpl implements SubjectCategoryRepository 
       } catch (error) {
         throw new ParseFailure(
           `Failed to parse subject category: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
-  }
-
-  async getById(params: ViewParams): Promise<Result<SubjectCategory, ApiFailure>> {
-    const result = await this.remoteDataSource.getById(params);
-
-    return result.map((response) => {
-      try {
-        if (response.data.length === 0) {
-          throw new ParseFailure('Subject category not found');
-        }
-        const categoryData = response.data[0];
-        if (!categoryData) {
-          throw new ParseFailure('Subject category data is empty');
-        }
-        return SubjectCategory.fromJson(categoryData);
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse subject category data: ${error instanceof Error ? error.message : 'Unknown error'}`
         );
       }
     });

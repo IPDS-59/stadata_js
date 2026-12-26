@@ -28,26 +28,6 @@ const result = await fetchSubjectList({
 | `subjectCategoryId` | `number` | ❌ | Filter by subject category ID (`subcat`) |
 | `cancelToken` | `CancelToken` | ❌ | Request cancellation token |
 
-## View Subject
-
-```typescript
-const { fetchSubjectDetail } = useSubjects()
-
-const result = await fetchSubjectDetail({
-  id: 1,
-  domain: '7200',
-  lang: DataLanguage.EN,
-})
-```
-
-### Parameters
-
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `id` | `string \| number` | ✅ | Subject ID |
-| `domain` | `string` | ✅ | BPS domain code |
-| `lang` | `DataLanguage` | ❌ | Response language |
-
 ## Data Type
 
 ```typescript
