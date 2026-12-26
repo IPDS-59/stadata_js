@@ -97,6 +97,7 @@ Full documentation: **[ipds-59.github.io/stadata_js](https://ipds-59.github.io/s
 | `useTrade()` | `fetchTradeData`, `fetchTradeYearList`, `fetchPortList`, `fetchCountryList`, `fetchHsCodeList` |
 | `useCsaTables()` | `fetchCsaSubjectCategoryList`, `fetchCsaSubjectList`, `fetchCsaTableList`, `fetchCsaTableDetail` |
 | `useSdgs()` | `fetchSdgList`, `fetchSddsList` |
+| `useSimdasi()` | `fetchSimdasiProvinceList`, `fetchSimdasiRegencyList`, `fetchSimdasiDistrictList`, `fetchSimdasiSubjectList`, `fetchSimdasiTableList`, `fetchSimdasiTableDetail`, `fetchSimdasiMasterTableList`, `fetchSimdasiMasterTableDetail` |
 
 ### Error Handling
 
