@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.0.0] - 2026-12-26
+
+### ✨ Features
+
+- add fetchInfographicDetail to useInfographics ([6f2aab6])
+
+### 🐛 Bug Fixes
+
+- add fetchNewsList and fetchNewsDetail as documented; note period detail ([b580c09])
+- use the view endpoint for infographic detail ([f1a9a78])
+- use documented detail endpoints and news category filter ([2ebe7cc])
+
+### 📚 Documentation
+
+- update API pages for detail endpoints and unavailable methods ([4693b23])
+
+### ✅ Tests
+
+- fix lint warnings in detail test ([ada605d])
+
+### 🔧 Chores
+
+- bump version to 2.7.0 for next development cycle ([0e53528])
+
+
 ## [2.6.0] - 2026-12-26
 
 ### 📚 Documentation
