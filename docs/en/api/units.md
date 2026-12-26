@@ -22,7 +22,6 @@ const result = await fetchUnitList({
 | `domain` | `string` | ✅ | BPS domain code |
 | `lang` | `DataLanguage` | ❌ | Response language |
 | `page` | `number` | ❌ | Page number |
-| `perPage` | `number` | ❌ | Items per page |
 | `variableId` | `number` | ❌ | Filter by variable ID |
 | `cancelToken` | `CancelToken` | ❌ | Request cancellation token |
 

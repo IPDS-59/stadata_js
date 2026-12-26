@@ -13,7 +13,6 @@ const result = await fetchStaticTableList({
   domain: '7200',
   lang: DataLanguage.ID,
   page: 1,
-  perPage: 10,
   keyword: 'kemiskinan',
   year: 2023,
 })
@@ -26,7 +25,6 @@ const result = await fetchStaticTableList({
 | `domain` | `string` | ✅ | Kode domain BPS |
 | `lang` | `DataLanguage` | ❌ | Bahasa respons |
 | `page` | `number` | ❌ | Halaman (default: 1) |
-| `perPage` | `number` | ❌ | Item per halaman |
 | `keyword` | `string` | ❌ | Kata kunci pencarian |
 | `month` | `number` | ❌ | Filter bulan (1-12) |
 | `year` | `number` | ❌ | Filter tahun |

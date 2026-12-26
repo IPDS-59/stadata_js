@@ -21,7 +21,8 @@ export interface BaseListParams {
   page?: number;
 
   /**
-   * Number of items per page
+   * @deprecated The server ignores it for this list, which always has 10 rows a page.
+   * Will be removed in v4.
    */
   perPage?: number;
 
@@ -65,6 +66,8 @@ export interface DomainListParams extends BaseListParams {
  * Parameters for publication list
  */
 export interface PublicationListParams extends BaseDomainListParams {
+  /** Rows per page (default 10) */
+  perPage?: number;
   /**
    * Keyword search
    */
@@ -482,6 +485,8 @@ export interface CsaTableListParams extends CsaListParams {
 }
 
 export interface SddsListParams {
+  /** Rows per page (default 10) */
+  perPage?: number;
   page?: number;
   cancelToken?: CancelToken;
 }

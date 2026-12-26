@@ -13,7 +13,6 @@ const result = await fetchNewsCategoryList({
   domain: '7200',
   lang: DataLanguage.ID,
   page: 1,
-  perPage: 10,
 })
 ```
 
@@ -24,7 +23,6 @@ const result = await fetchNewsCategoryList({
 | `domain` | `string` | ✅ | Kode domain BPS |
 | `lang` | `DataLanguage` | ❌ | Bahasa respons |
 | `page` | `number` | ❌ | Halaman (default: 1) |
-| `perPage` | `number` | ❌ | Item per halaman |
 | `cancelToken` | `CancelToken` | ❌ | Token untuk membatalkan request |
 
 ## Tipe Data

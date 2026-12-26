@@ -29,6 +29,9 @@ export class PublicationRemoteDataSource {
     if (params.page) {
       queryParams['page'] = params.page.toString();
     }
+    if (params.perPage) {
+      queryParams['perpage'] = params.perPage.toString();
+    }
     if (params.keyword) {
       queryParams['keyword'] = params.keyword;
     }

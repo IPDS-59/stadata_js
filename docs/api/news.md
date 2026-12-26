@@ -13,7 +13,6 @@ const result = await fetchNewsList({
   domain: '7200',
   lang: DataLanguage.ID,
   page: 1,
-  perPage: 10,
   keyword: 'sensus',
   newsCategoryId: 'Statistik Lain',
   year: 2024,
@@ -28,7 +27,6 @@ const result = await fetchNewsList({
 | `domain` | `string` | ✅ | Kode domain BPS |
 | `lang` | `DataLanguage` | ❌ | Bahasa respons |
 | `page` | `number` | ❌ | Halaman (default: 1) |
-| `perPage` | `number` | ❌ | Item per halaman |
 | `keyword` | `string` | ❌ | Kata kunci pencarian |
 | `newsCategoryId` | `string` | ❌ | `id` dari daftar kategori berita, misalnya `'Statistik Lain'` |
 | `month` | `number` | ❌ | Filter bulan (1-12) |

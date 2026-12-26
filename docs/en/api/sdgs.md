@@ -14,6 +14,7 @@ const result = await fetchSdgList({ goal: 1, page: 1 })
 |---|---|---|
 | `goal` | `number` | Goal number, 1-17 |
 | `page` | `number` | Page |
+| `perPage` | `number` | Items per page |
 
 ## SDDS
 
@@ -26,6 +27,7 @@ const result = await fetchSddsList({ page: 1 })
 | Parameter | Type | Description |
 |---|---|---|
 | `page` | `number` | Page |
+| `perPage` | `number` | Items per page |
 
 ## Data Types
 

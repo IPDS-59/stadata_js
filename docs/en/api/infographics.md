@@ -13,7 +13,6 @@ const result = await fetchInfographicList({
   domain: '7200',
   lang: DataLanguage.EN,
   page: 1,
-  perPage: 10,
   keyword: 'inflation',
 })
 ```
@@ -25,7 +24,6 @@ const result = await fetchInfographicList({
 | `domain` | `string` | ✅ | BPS domain code |
 | `lang` | `DataLanguage` | ❌ | Response language |
 | `page` | `number` | ❌ | Page number (default: 1) |
-| `perPage` | `number` | ❌ | Items per page |
 | `keyword` | `string` | ❌ | Search keyword |
 | `cancelToken` | `CancelToken` | ❌ | Request cancellation token |
 

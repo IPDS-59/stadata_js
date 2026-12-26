@@ -13,7 +13,6 @@ const result = await fetchDomainList({
   type: DomainType.ALL,
   lang: DataLanguage.ID,
   page: 1,
-  perPage: 10,
 })
 
 result.match(
@@ -29,7 +28,6 @@ result.match(
 | `type` | `DomainType` | ✅ | Tipe domain |
 | `lang` | `DataLanguage` | ❌ | Bahasa respons |
 | `page` | `number` | ❌ | Halaman (default: 1) |
-| `perPage` | `number` | ❌ | Item per halaman |
 
 ### DomainType
 

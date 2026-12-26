@@ -13,7 +13,6 @@ const result = await fetchSubjectList({
   domain: '7200',
   lang: DataLanguage.EN,
   page: 1,
-  perPage: 10,
 })
 ```
 
@@ -24,7 +23,6 @@ const result = await fetchSubjectList({
 | `domain` | `string` | ✅ | BPS domain code |
 | `lang` | `DataLanguage` | ❌ | Response language |
 | `page` | `number` | ❌ | Page number |
-| `perPage` | `number` | ❌ | Items per page |
 | `subjectCategoryId` | `number` | ❌ | Filter by subject category ID (`subcat`) |
 | `cancelToken` | `CancelToken` | ❌ | Request cancellation token |
 
