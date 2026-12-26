@@ -55,8 +55,10 @@ export const ApiEndpoint = {
   // Dynamic table endpoints
   DYNAMIC_TABLE_LIST: '/list/model/data',
 
-  // Statistic classification endpoint (dynamic based on type, no separate list/view)
+  // Statistic classification endpoints, one model per classification type
   statisticClassification: (type: ClassificationType = ClassificationType.KBLI_2020) =>
+    `/list/model/${type}`,
+  statisticClassificationView: (type: ClassificationType = ClassificationType.KBLI_2020) =>
     `/view/model/${type}`,
 
   // Census endpoint (uses interoperabilitas path, not model)

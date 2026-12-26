@@ -43,8 +43,6 @@ const UNTESTED: string[] = [
   'fetchPeriodList',
   'fetchDerivedPeriodList',
   'fetchStrategicIndicatorList',
-  'fetchStatisticClassificationList',
-  'fetchStatisticClassificationDetail',
   'fetchCensusList',
   'fetchTradeData',
 ];
