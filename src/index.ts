@@ -111,3 +111,21 @@ export {
 } from './features/census';
 export { DynamicTable, DynamicTableHtmlGenerator } from './features/dynamic-table';
 export { Trade } from './features/trade';
+
+export type { TradeYear, Port, Country, HsCode } from './features/trade-reference';
+export type {
+  CsaSubjectCategory,
+  CsaSubject,
+  CsaTable,
+  CsaTableDetail,
+} from './features/csa-table';
+export type { SdgIndicator, SddsIndicator } from './features/sdg';
+export type {
+  CsaListParams,
+  CsaSubjectListParams,
+  CsaTableListParams,
+  SdgListParams,
+  SddsListParams,
+  TradeReferenceParams,
+  HsCodeListParams,
+} from './types';

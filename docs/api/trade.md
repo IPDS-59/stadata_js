@@ -66,3 +66,21 @@ const result = await fetchTradeData({
   year: '2023',
 })
 ```
+
+## Daftar Referensi
+
+```typescript
+const { fetchTradeYearList, fetchPortList, fetchCountryList, fetchHsCodeList } = useTrade()
+
+await fetchTradeYearList()
+await fetchPortList({ page: 1, limit: 20 })
+await fetchCountryList({ page: 1, limit: 20 })
+await fetchHsCodeList({ type: 4, keyword: 'coffee' })
+```
+
+| Parameter | Tipe | Keterangan |
+|---|---|---|
+| `page` | `number` | Halaman |
+| `limit` | `number` | Item per halaman |
+| `type` | `number` | Jenis kode HS (hanya `fetchHsCodeList`) |
+| `keyword` | `string` | Kata kunci (hanya `fetchHsCodeList`) |

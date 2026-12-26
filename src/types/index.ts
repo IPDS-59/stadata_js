@@ -463,3 +463,42 @@ export type ResponseData<T> = {
     count: number;
   };
 };
+
+/** Parameters for the CSA subject category list */
+export interface CsaListParams {
+  domain: string;
+  cancelToken?: CancelToken;
+}
+
+export interface CsaSubjectListParams extends CsaListParams {
+  subjectCategoryId?: number;
+  page?: number;
+}
+
+export interface CsaTableListParams extends CsaListParams {
+  subjectId?: number;
+  page?: number;
+  perPage?: number;
+}
+
+export interface SddsListParams {
+  page?: number;
+  cancelToken?: CancelToken;
+}
+
+export interface SdgListParams extends SddsListParams {
+  /** SDG goal number, 1 to 17 */
+  goal?: number;
+}
+
+export interface TradeReferenceParams {
+  page?: number;
+  limit?: number;
+  cancelToken?: CancelToken;
+}
+
+export interface HsCodeListParams extends TradeReferenceParams {
+  /** HS code type: 2, 4 or full code, as in the BPS documentation */
+  type?: number;
+  keyword?: string;
+}
