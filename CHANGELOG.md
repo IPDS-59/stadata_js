@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.3.0] - 2026-12-26
+
+### 🐛 Bug Fixes
+
+- send perPage where the server accepts it ([83d8d9a])
+
+### 🔧 Chores
+
+- bump version to 3.3.0 for next development cycle ([7da1c6a])
+
+
 ## [3.2.0] - 2026-12-26
 
 ### 🐛 Bug Fixes
