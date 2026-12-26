@@ -40,14 +40,15 @@ result.match(
 Method ini mengembalikan `NotFoundFailure` jika ID tidak ditemukan. Versi sebelumnya mengembalikan data kosong.
 :::
 
-Detail infografis tersedia lewat class `StadataJS`:
-
 ```typescript
-import { StadataJS } from 'stadata-js'
+const { fetchInfographicDetail } = useInfographics()
 
-StadataJS.init({ apiKey: 'your-api-key' })
+const result = await fetchInfographicDetail({ id: 1313, domain: '0000' })
 
-const result = await StadataJS.instance.view.infographic({ id: 1313, domain: '0000' })
+result.match(
+  (infographic) => console.log(infographic.title, infographic.image),
+  (err) => console.error(err.message)
+)
 ```
 
 ## Tipe Data

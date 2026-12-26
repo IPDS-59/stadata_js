@@ -35,14 +35,15 @@ const result = await fetchInfographicList({
 This method returns `NotFoundFailure` when the ID does not exist. Earlier versions returned an empty record.
 :::
 
-Infographic detail is available through the `StadataJS` class:
-
 ```typescript
-import { StadataJS } from 'stadata-js'
+const { fetchInfographicDetail } = useInfographics()
 
-StadataJS.init({ apiKey: 'your-api-key' })
+const result = await fetchInfographicDetail({ id: 1313, domain: '0000' })
 
-const result = await StadataJS.instance.view.infographic({ id: 1313, domain: '0000' })
+result.match(
+  (infographic) => console.log(infographic.title, infographic.image),
+  (err) => console.error(err.message)
+)
 ```
 
 ## Data Type
