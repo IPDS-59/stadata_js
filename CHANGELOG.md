@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [3.0.0] - 2026-12-26
 
+### ⚠️ BREAKING CHANGES
+
+- removed `fetchSubjectDetail`, `fetchUnitDetail`, `fetchVariableDetail` and `fetchStrategicIndicatorDetail`: the BPS server has no detail endpoint for them
+- removed `StadataJS` view methods `subject`, `subjectCategory`, `variable`, `verticalVariable`, `unit`, `period`, `derivedPeriod`, `derivedVariable`, `strategicIndicator`, `newsCategory` and `census`
+- `fetchNewList` and `fetchNewDetail` are now `fetchNewsList` and `fetchNewsDetail`
+- a detail request for a missing ID returns `NotFoundFailure`
+- `StadataJS` is deprecated and will be removed in v4
+
 ### ✨ Features
 
 - add fetchInfographicDetail to useInfographics ([6f2aab6])
