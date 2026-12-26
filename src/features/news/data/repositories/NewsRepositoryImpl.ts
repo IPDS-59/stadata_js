@@ -1,3 +1,4 @@
+import { parseDetail } from '../../../../core/utils';
 import { Result } from 'neverthrow';
 import { ApiFailure, ParseFailure } from '../../../../core/failures';
 import { News } from '../../domain/entities';
@@ -60,21 +61,6 @@ export class NewsRepositoryImpl implements NewsRepository {
   async getById(params: ViewParams): Promise<Result<News, ApiFailure>> {
     const result = await this.remoteDataSource.getById(params);
 
-    return result.map((response) => {
-      try {
-        if (response.data.length === 0) {
-          throw new ParseFailure('News not found');
-        }
-        const newsData = response.data[0];
-        if (!newsData) {
-          throw new ParseFailure('News data is empty');
-        }
-        return News.fromJson(newsData);
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse news data: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
+    return result.andThen((response) => parseDetail(response, (json) => News.fromJson(json)));
   }
 }

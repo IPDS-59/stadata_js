@@ -1,3 +1,4 @@
+import { parseDetail } from '../../../../core/utils';
 import { Result } from 'neverthrow';
 import { ApiFailure, ParseFailure } from '../../../../core/failures';
 import { Infographic } from '../../domain/entities';
@@ -62,21 +63,8 @@ export class InfographicRepositoryImpl implements InfographicRepository {
   async getById(params: ViewParams): Promise<Result<Infographic, ApiFailure>> {
     const result = await this.remoteDataSource.getById(params);
 
-    return result.map((response) => {
-      try {
-        if (response.data.length === 0) {
-          throw new ParseFailure('Infographic not found');
-        }
-        const infographicData = response.data[0];
-        if (!infographicData) {
-          throw new ParseFailure('Infographic data is empty');
-        }
-        return Infographic.fromJson(infographicData);
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse infographic data: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
+    return result.andThen((response) =>
+      parseDetail(response, (json) => Infographic.fromJson(json))
+    );
   }
 }

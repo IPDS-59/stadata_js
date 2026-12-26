@@ -45,20 +45,20 @@ export class Publication extends BaseEntity {
   }
 
   static fromJson(json: Record<string, unknown>): Publication {
-    const relatedPubs = json.related_publications || json.relatedPublications;
+    const relatedPubs = json.related_publications || json.relatedPublications || json.related;
     const relatedPublications = Array.isArray(relatedPubs)
       ? relatedPubs.map((item) => RelatedPublication.fromJson(item as Record<string, unknown>))
       : [];
 
     return new Publication(
-      String(json.id || ''),
+      String(json.pub_id || json.id || ''),
       String(json.title || ''),
       String(json.issn || ''),
       String(json.cover || ''),
       String(json.pdf || ''),
       String(json.size || ''),
-      json.scheduled_date || json.scheduledDate
-        ? new Date(String(json.scheduled_date || json.scheduledDate))
+      json.sch_date || json.scheduled_date || json.scheduledDate
+        ? new Date(String(json.sch_date || json.scheduled_date || json.scheduledDate))
         : null,
       json.rl_date || json.release_date || json.releaseDate
         ? new Date(String(json.rl_date || json.release_date || json.releaseDate))
@@ -67,11 +67,11 @@ export class Publication extends BaseEntity {
         ? new Date(String(json.updt_date || json.update_date || json.updateDate))
         : null,
       json.abstract ? String(json.abstract) : null,
-      json.catalogue_number || json.catalogueNumber
-        ? String(json.catalogue_number || json.catalogueNumber)
+      json.kat_no || json.catalogue_number || json.catalogueNumber
+        ? String(json.kat_no || json.catalogue_number || json.catalogueNumber)
         : null,
-      json.publication_number || json.publicationNumber
-        ? String(json.publication_number || json.publicationNumber)
+      json.pub_no || json.publication_number || json.publicationNumber
+        ? String(json.pub_no || json.publication_number || json.publicationNumber)
         : null,
       relatedPublications
     );

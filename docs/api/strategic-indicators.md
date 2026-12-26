@@ -28,26 +28,6 @@ const result = await fetchStrategicIndicatorList({
 | `variableId` | `number` | ❌ | Filter berdasarkan ID variabel |
 | `cancelToken` | `CancelToken` | ❌ | Token untuk membatalkan request |
 
-## View Strategic Indicator
-
-```typescript
-const { fetchStrategicIndicatorDetail } = useStrategicIndicators()
-
-const result = await fetchStrategicIndicatorDetail({
-  id: 'indicator-id',
-  domain: '7200',
-  lang: DataLanguage.ID,
-})
-```
-
-### Parameter
-
-| Parameter | Tipe | Wajib | Keterangan |
-|-----------|------|-------|------------|
-| `id` | `string \| number` | ✅ | ID indikator |
-| `domain` | `string` | ✅ | Kode domain BPS |
-| `lang` | `DataLanguage` | ❌ | Bahasa respons |
-
 ## Tipe Data
 
 ```typescript

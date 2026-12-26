@@ -1,3 +1,4 @@
+import { parseDetail } from '../../../../core/utils';
 import { Result } from 'neverthrow';
 import { ApiFailure, ParseFailure } from '../../../../core/failures';
 import { Publication } from '../../domain/entities';
@@ -62,21 +63,8 @@ export class PublicationRepositoryImpl implements PublicationRepository {
   async getById(params: ViewParams): Promise<Result<Publication, ApiFailure>> {
     const result = await this.remoteDataSource.getById(params);
 
-    return result.map((response) => {
-      try {
-        if (response.data.length === 0) {
-          throw new ParseFailure('Publication not found');
-        }
-        const publicationData = response.data[0];
-        if (!publicationData) {
-          throw new ParseFailure('Publication data is empty');
-        }
-        return Publication.fromJson(publicationData);
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse publication data: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
+    return result.andThen((response) =>
+      parseDetail(response, (json) => Publication.fromJson(json))
+    );
   }
 }

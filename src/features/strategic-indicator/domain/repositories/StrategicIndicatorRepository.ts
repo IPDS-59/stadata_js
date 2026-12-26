@@ -1,7 +1,7 @@
 import { Result } from 'neverthrow';
 import { ApiFailure } from '../../../../core/failures';
 import { ListResult } from '../../../../shared/domain/entities';
-import { StrategicIndicatorListParams, ViewParams } from '../../../../types';
+import { StrategicIndicatorListParams } from '../../../../types';
 import { StrategicIndicator } from '../entities';
 
 /**
@@ -14,9 +14,4 @@ export interface StrategicIndicatorRepository {
   getAll(
     params?: StrategicIndicatorListParams
   ): Promise<Result<ListResult<StrategicIndicator>, ApiFailure>>;
-
-  /**
-   * Gets a strategic indicator by ID
-   */
-  getById(params: ViewParams): Promise<Result<StrategicIndicator, ApiFailure>>;
 }

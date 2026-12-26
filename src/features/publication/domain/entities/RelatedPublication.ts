@@ -27,7 +27,7 @@ export class RelatedPublication extends BaseEntity {
 
   static fromJson(json: Record<string, unknown>): RelatedPublication {
     return new RelatedPublication(
-      String(json.id || ''),
+      String(json.pub_id || json.id || ''),
       String(json.title || ''),
       new Date(String(json.rl_date || json.release_date || json.releaseDate || '')),
       String(json.url || ''),

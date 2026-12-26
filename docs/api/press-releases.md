@@ -35,6 +35,10 @@ const result = await fetchPressReleaseList({
 
 ## View Press Release
 
+::: info Sejak 2.7.0
+Method ini mengembalikan `NotFoundFailure` jika ID tidak ditemukan. Versi sebelumnya mengembalikan data kosong.
+:::
+
 ```typescript
 const { fetchPressReleaseDetail } = usePressReleases()
 
@@ -57,14 +61,16 @@ const result = await fetchPressReleaseDetail({
 
 ```typescript
 class PressRelease {
-  id: string;
+  id: number;
+  subjectId: number;
+  subject: string;
   title: string;
-  cover: string;
+  abstract: string;
+  releaseDate: string;
+  updatedDate: string | null;
   pdf: string;
   size: string;
-  abstract: string | null;
-  releaseDate: Date | null;
-  updateDate: Date | null;
-  category: string | null;
+  slide: string;
+  thumbnail: string;
 }
 ```

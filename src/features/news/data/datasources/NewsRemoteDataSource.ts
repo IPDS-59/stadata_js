@@ -1,3 +1,4 @@
+import { detailPath } from '../../../../core/utils';
 import { Result } from 'neverthrow';
 import { NetworkClient } from '../../../../core/network';
 import { ApiEndpoint } from '../../../../core/constants';
@@ -38,7 +39,7 @@ export class NewsRemoteDataSource {
       queryParams['year'] = params.year.toString();
     }
     if (params.newsCategoryId) {
-      queryParams['news_category_id'] = params.newsCategoryId;
+      queryParams['newscat'] = params.newsCategoryId;
     }
 
     const queryString = new URLSearchParams(queryParams).toString();
@@ -55,16 +56,7 @@ export class NewsRemoteDataSource {
   async getById(
     params: ViewParams
   ): Promise<Result<ResponseData<Record<string, unknown>>, ApiFailure>> {
-    const queryParams: Record<string, string> = {
-      domain: params.domain,
-    };
-
-    if (params.lang) {
-      queryParams['lang'] = params.lang;
-    }
-
-    const queryString = new URLSearchParams(queryParams).toString();
-    const url = `${ApiEndpoint.NEWS_LIST}/${params.id}${queryString ? `?${queryString}` : ''}`;
+    const url = detailPath('news', params);
 
     return this.client.get<ResponseData<Record<string, unknown>>>(url, {
       cancelToken: params.cancelToken,

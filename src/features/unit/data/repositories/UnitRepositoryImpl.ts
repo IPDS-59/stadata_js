@@ -1,7 +1,7 @@
 import { Result } from 'neverthrow';
 import { ApiFailure, ParseFailure } from '../../../../core/failures';
 import { ListResult } from '../../../../shared/domain/entities';
-import { UnitListParams, ViewParams } from '../../../../types';
+import { UnitListParams } from '../../../../types';
 import { Unit } from '../../domain/entities';
 import { UnitRepository } from '../../domain/repositories';
 import { UnitRemoteDataSource } from '../datasources';
@@ -52,27 +52,6 @@ export class UnitRepositoryImpl implements UnitRepository {
       } catch (error) {
         throw new ParseFailure(
           `Failed to parse unit: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
-  }
-
-  async getById(params: ViewParams): Promise<Result<Unit, ApiFailure>> {
-    const result = await this.remoteDataSource.getById(params);
-
-    return result.map((response) => {
-      try {
-        if (response.data.length === 0) {
-          throw new ParseFailure('Unit not found');
-        }
-        const unitData = response.data[0];
-        if (!unitData) {
-          throw new ParseFailure('Unit data is empty');
-        }
-        return Unit.fromJson(unitData);
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse unit data: ${error instanceof Error ? error.message : 'Unknown error'}`
         );
       }
     });

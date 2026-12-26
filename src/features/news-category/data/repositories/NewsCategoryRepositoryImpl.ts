@@ -1,7 +1,7 @@
 import { Result } from 'neverthrow';
 import { ApiFailure, ParseFailure } from '../../../../core/failures';
 import { ListResult } from '../../../../shared/domain/entities';
-import { NewsCategoryListParams, ViewParams } from '../../../../types';
+import { NewsCategoryListParams } from '../../../../types';
 import { NewsCategory } from '../../domain/entities';
 import { NewsCategoryRepository } from '../../domain/repositories';
 import { NewsCategoryRemoteDataSource } from '../datasources';
@@ -54,27 +54,6 @@ export class NewsCategoryRepositoryImpl implements NewsCategoryRepository {
       } catch (error) {
         throw new ParseFailure(
           `Failed to parse news category: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
-  }
-
-  async getById(params: ViewParams): Promise<Result<NewsCategory, ApiFailure>> {
-    const result = await this.remoteDataSource.getById(params);
-
-    return result.map((response) => {
-      try {
-        if (response.data.length === 0) {
-          throw new ParseFailure('News category not found');
-        }
-        const categoryData = response.data[0];
-        if (!categoryData) {
-          throw new ParseFailure('News category data is empty');
-        }
-        return NewsCategory.fromJson(categoryData);
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse news category data: ${error instanceof Error ? error.message : 'Unknown error'}`
         );
       }
     });

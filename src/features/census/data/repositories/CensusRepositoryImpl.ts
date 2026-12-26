@@ -1,7 +1,7 @@
 import { Result } from 'neverthrow';
 import { ApiFailure, ParseFailure } from '../../../../core/failures';
 import { ListResult, Pagination } from '../../../../shared';
-import { CensusListParams, ViewParams } from '../../../../types';
+import { CensusListParams } from '../../../../types';
 import {
   CensusEvent,
   CensusTopic,
@@ -85,25 +85,6 @@ export class CensusRepositoryImpl implements CensusRepository {
       } catch (error) {
         throw new ParseFailure(
           `Failed to parse census: ${error instanceof Error ? error.message : 'Unknown error'}`
-        );
-      }
-    });
-  }
-
-  /**
-   * Gets a census event by ID
-   * @param params - View parameters
-   * @returns Result containing census event or failure
-   */
-  async getById(params: ViewParams): Promise<Result<CensusEvent, ApiFailure>> {
-    const result = await this.remoteDataSource.getById(params);
-
-    return result.map((response) => {
-      try {
-        return CensusEvent.fromJson(response);
-      } catch (error) {
-        throw new ParseFailure(
-          `Failed to parse census event: ${error instanceof Error ? error.message : 'Unknown error'}`
         );
       }
     });

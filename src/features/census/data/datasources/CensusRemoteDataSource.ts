@@ -1,7 +1,7 @@
 import { Result } from 'neverthrow';
 import { ApiEndpoint, NetworkClient } from '../../../../core';
 import { ApiFailure } from '../../../../core/failures';
-import { CensusListParams, ResponseData, ViewParams } from '../../../../types';
+import { CensusListParams, ResponseData } from '../../../../types';
 
 /**
  * Remote data source for Census operations
@@ -73,29 +73,6 @@ export class CensusRemoteDataSource {
 
     return this.client.get<ResponseData<Record<string, unknown>>>(url, {
       cancelToken: params?.cancelToken,
-    });
-  }
-
-  /**
-   * Gets a census event by ID from the API
-   * @param params - View parameters
-   * @returns Result containing response data or failure
-   */
-  async getById(params: ViewParams): Promise<Result<Record<string, unknown>, ApiFailure>> {
-    const queryParams: Record<string, string> = {
-      id: params.id.toString(),
-      domain: params.domain,
-    };
-
-    if (params.lang) {
-      queryParams['lang'] = params.lang;
-    }
-
-    const queryString = new URLSearchParams(queryParams).toString();
-    const url = `${ApiEndpoint.CENSUS}${queryString ? `?${queryString}` : ''}`;
-
-    return this.client.get<Record<string, unknown>>(url, {
-      cancelToken: params.cancelToken,
     });
   }
 }

@@ -15,7 +15,7 @@ const result = await fetchNewsList({
   page: 1,
   perPage: 10,
   keyword: 'census',
-  newsCategoryId: '1',
+  newsCategoryId: 'Statistik Lain',
   year: 2024,
   month: 1,
 })
@@ -30,12 +30,16 @@ const result = await fetchNewsList({
 | `page` | `number` | ❌ | Page number (default: 1) |
 | `perPage` | `number` | ❌ | Items per page |
 | `keyword` | `string` | ❌ | Search keyword |
-| `newsCategoryId` | `string` | ❌ | Filter by news category ID |
+| `newsCategoryId` | `string` | ❌ | `id` from the news category list, for example `'Statistik Lain'` |
 | `month` | `number` | ❌ | Month filter (1-12) |
 | `year` | `number` | ❌ | Year filter |
 | `cancelToken` | `CancelToken` | ❌ | Request cancellation token |
 
 ## View News
+
+::: info Since 2.7.0
+This method returns `NotFoundFailure` when the ID does not exist. Earlier versions returned an empty record.
+:::
 
 ```typescript
 const { fetchNewsDetail } = useNews()
@@ -62,9 +66,8 @@ class News {
   id: string;
   title: string;
   content: string;
-  category: string | null;
-  categoryId: string | null;
+  releaseDate: string;
+  categoryId: number;
   picture: string | null;
-  releaseDate: Date | null;
 }
 ```

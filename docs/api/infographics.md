@@ -34,12 +34,32 @@ result.match(
 | `keyword` | `string` | ❌ | Kata kunci pencarian |
 | `cancelToken` | `CancelToken` | ❌ | Token untuk membatalkan request |
 
+## View Infographic
+
+::: info Sejak 2.7.0
+Method ini mengembalikan `NotFoundFailure` jika ID tidak ditemukan. Versi sebelumnya mengembalikan data kosong.
+:::
+
+```typescript
+const { fetchInfographicDetail } = useInfographics()
+
+const result = await fetchInfographicDetail({ id: 1313, domain: '0000' })
+
+result.match(
+  (infographic) => console.log(infographic.title, infographic.image),
+  (err) => console.error(err.message)
+)
+```
+
 ## Tipe Data
 
 ```typescript
 class Infographic {
   id: string;
   title: string;
-  image: string;   // URL gambar
+  image: string;
+  category: number;
+  downloadUrl: string;
+  description: string | null;
 }
 ```

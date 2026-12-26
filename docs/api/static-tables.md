@@ -34,6 +34,10 @@ const result = await fetchStaticTableList({
 
 ## View Static Table
 
+::: info Sejak 2.7.0
+Method ini mengembalikan `NotFoundFailure` jika ID tidak ditemukan. Versi sebelumnya mengembalikan data kosong.
+:::
+
 ```typescript
 const { fetchStaticTableDetail } = useStaticTables()
 
@@ -56,11 +60,11 @@ const result = await fetchStaticTableDetail({
 
 ```typescript
 class StaticTable {
-  id: number;
+  id: string;
   title: string;
   subjectId: number;
   size: string;
-  updatedAt: Date | null;
-  excel: string;   // URL file Excel
+  updatedAt: string;
+  excelUrl: string;
 }
 ```

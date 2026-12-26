@@ -66,6 +66,8 @@ export interface StadataJSConfig {
 
 /**
  * Main SDK class for Stadata API
+ *
+ * @deprecated Use `createStadataClient()` and the `useXxx` composables. Will be removed in v4.
  * Provides a singleton instance with configured API clients
  *
  * @example
@@ -169,6 +171,8 @@ export class StadataJS {
 
   /**
    * Gets the list API
+   *
+   * @deprecated Use the `useXxx` composables. Will be removed in v4.
    */
   get list(): StadataList {
     return this._list;
@@ -176,6 +180,8 @@ export class StadataJS {
 
   /**
    * Gets the view API
+   *
+   * @deprecated Use the `useXxx` composables. Will be removed in v4.
    */
   get view(): StadataView {
     return this._view;

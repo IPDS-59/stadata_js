@@ -2,7 +2,7 @@ import { Injector } from '../../../core/di';
 import { NetworkClient } from '../../../core/network';
 import { DerivedPeriodRemoteDataSource } from '../data/datasources';
 import { DerivedPeriodRepositoryImpl } from '../data/repositories';
-import { GetAllDerivedPeriods, GetDerivedPeriodById } from '../domain/usecases';
+import { GetAllDerivedPeriods } from '../domain/usecases';
 
 /**
  * Dependency injector for DerivedPeriod feature
@@ -11,7 +11,6 @@ export class DerivedPeriodInjector {
   private static readonly REMOTE_DATA_SOURCE = 'DerivedPeriodRemoteDataSource';
   private static readonly REPOSITORY = 'DerivedPeriodRepository';
   private static readonly GET_ALL_USE_CASE = 'GetAllDerivedPeriods';
-  private static readonly GET_BY_ID_USE_CASE = 'GetDerivedPeriodById';
 
   /**
    * Registers all DerivedPeriod dependencies
@@ -36,11 +35,6 @@ export class DerivedPeriodInjector {
       const repository = injector.resolve<DerivedPeriodRepositoryImpl>(this.REPOSITORY);
       return new GetAllDerivedPeriods(repository);
     });
-
-    injector.registerFactory(this.GET_BY_ID_USE_CASE, () => {
-      const repository = injector.resolve<DerivedPeriodRepositoryImpl>(this.REPOSITORY);
-      return new GetDerivedPeriodById(repository);
-    });
   }
 
   /**
@@ -48,12 +42,5 @@ export class DerivedPeriodInjector {
    */
   static getAllDerivedPeriodsUseCase(injector: Injector): GetAllDerivedPeriods {
     return injector.resolve<GetAllDerivedPeriods>(this.GET_ALL_USE_CASE);
-  }
-
-  /**
-   * Gets the GetDerivedPeriodById use case
-   */
-  static getDerivedPeriodByIdUseCase(injector: Injector): GetDerivedPeriodById {
-    return injector.resolve<GetDerivedPeriodById>(this.GET_BY_ID_USE_CASE);
   }
 }

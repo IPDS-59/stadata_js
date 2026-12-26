@@ -32,26 +32,6 @@ const result = await fetchVariableList({
 | `showDeleted` | `boolean` | ❌ | Deprecated alias untuk `showExistingVariables` demi kompatibilitas mundur |
 | `cancelToken` | `CancelToken` | ❌ | Token untuk membatalkan request |
 
-## View Variable
-
-```typescript
-const { fetchVariableDetail } = useVariables()
-
-const result = await fetchVariableDetail({
-  id: 1234,
-  domain: '7200',
-  lang: DataLanguage.ID,
-})
-```
-
-### Parameter
-
-| Parameter | Tipe | Wajib | Keterangan |
-|-----------|------|-------|------------|
-| `id` | `string \| number` | ✅ | ID variabel |
-| `domain` | `string` | ✅ | Kode domain BPS |
-| `lang` | `DataLanguage` | ❌ | Bahasa respons |
-
 ## Tipe Data
 
 ```typescript
